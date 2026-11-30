@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style id="boot">html{background:#0e1530}html::before{content:"载入中…";position:fixed;inset:0;z-index:-1;display:grid;place-items:center;color:#9fd4ff;font:16px/1 system-ui,sans-serif;letter-spacing:6px;animation:bootp 1.2s ease-in-out infinite alternate}@keyframes bootp{to{opacity:.35}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>陪 Kiki 打到告白那天</title>
+<link rel="stylesheet" href="/web/common/font.css">
+<link rel="stylesheet" href="/web/common/manga.css">
+<style>
+html,body{overflow:hidden}
+.scene{position:fixed;inset:0;overflow:hidden;overflow:clip}
+.bg{position:absolute;inset:-2%;background:linear-gradient(180deg,#8fd3ff 0%,#d9f1ff 45%,#ffe7c4 46%,#ffc98a 100%) center/cover;transition:opacity .5s}
+.bg.has-bg{background-size:cover;background-position:center}
+.bg-rays{position:absolute;inset:-30%;background:repeating-conic-gradient(from 0deg at 34% 60%,rgba(255,255,255,.3) 0 5deg,transparent 5deg 13deg);animation:spin 120s linear infinite;pointer-events:none;mix-blend-mode:soft-light}
+@keyframes spin{to{transform:rotate(360deg)}}
+.bg-tone{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(14,24,56,.2) 1.4px,transparent 1.7px);background-size:10px 10px;-webkit-mask:linear-gradient(200deg,#000 0,transparent 30%,transparent 70%,#000 100%);mask:linear-gradient(200deg,#000 0,transparent 30%,transparent 70%,#000 100%)}
+.frame{position:absolute;inset:0;border:1.5px solid rgba(255,255,255,.9);pointer-events:none;z-index:40}
+
+/* 顶栏 */
+.top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;align-items:flex-start;gap:10px;padding:16px 20px;pointer-events:none}
+.top>*{pointer-events:auto}
+.logo{font:400 clamp(22px,2.6vw,38px)/1.05 var(--title);color:#fff;-webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 5px 19px rgba(14,28,70,.34);transform:rotate(-2deg);margin:0}
+.logo em{font-style:normal;color:var(--kiki)}
+.logo small{display:inline-block;font-size:.42em;-webkit-text-stroke:0;text-shadow:none;background:var(--ink);color:var(--gold);border-radius:6px;padding:4px 10px;margin-left:8px;vertical-align:middle;transform:rotate(3deg)}
+.place{position:absolute;left:22px;top:calc(16px + clamp(22px,2.6vw,38px) + 26px);z-index:20}
+.spacer{flex:1}
+
+/* Kiki */
+.kiki{position:absolute;z-index:5;left:clamp(-40px,9vw,220px);bottom:clamp(150px,21vh,220px);height:min(68vh,58vw);aspect-ratio:1;pointer-events:none;transform-origin:50% 100%}
+.kiki img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 16px rgba(160,210,255,.4)) drop-shadow(0 14px 18px rgba(8,14,36,.45));animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:translateY(-1%) scale(1.01,1.02)}}
+.kiki.bounce{animation:bounce .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bounce{0%{transform:scale(1.04,.95)}35%{transform:translateY(-4%) scale(.97,1.05)}70%{transform:translateY(0) scale(1.02,.98)}100%{transform:none}}
+.kiki.swap img{animation:swap .28s ease-out,breathe 3.6s ease-in-out .28s infinite}
+@keyframes swap{0%{opacity:.3;transform:translateX(-14px) scale(.98)}}
+.stagechip{position:absolute;z-index:20;left:22px;top:calc(16px + clamp(22px,2.6vw,38px) + 62px);font:400 20px/1 var(--title);background:var(--sa);color:#fff;border:var(--line);border-radius:22px;padding:6px 16px 8px;box-shadow:0 4px 16px rgba(14,28,70,.34);transform:rotate(-5deg)}
+.stagechip::before{content:"♥ ";}
+.floatzone{position:absolute;z-index:12;left:clamp(120px,24vw,520px);top:26vh;width:200px;height:10px}
+
+/* 右侧状态卡 */
+.stats{position:absolute;z-index:15;right:20px;top:74px;bottom:clamp(170px,24vh,250px);width:min(330px,30vw);display:flex;flex-direction:column;gap:10px;overflow:auto;transform:rotate(1deg)}
+.stats h2{font-size:17px;display:inline-block;background:var(--ink);color:#fff;padding:2px 10px 3px;border-radius:6px;transform:skewX(-8deg);align-self:flex-start}
+.rank{display:flex;align-items:center;gap:12px}
+.badge{width:64px;height:64px;flex:none;border-radius:50%;display:grid;place-items:center;border:var(--line);background:conic-gradient(var(--kiki) var(--p,0%),#fff 0);position:relative;box-shadow:0 3px 13px rgba(14,28,70,.34)}
+.badge::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--gold);border:1.5px solid rgba(255,255,255,.9)}
+.badge b{position:relative;z-index:1;font:400 26px var(--title)}
+.rank .t{font:400 24px/1.1 var(--title)}
+.record{display:flex;gap:6px;flex-wrap:wrap}
+.stat{display:grid;grid-template-columns:44px minmax(0,1fr) 30px;align-items:center;gap:8px;font-size:13px}
+.stat .lbl{font:400 15px var(--title)}
+.stat .num{text-align:right;font:400 15px var(--title)}
+.stat{margin-top:6px}.stat+.hint{margin:-1px 0 2px 52px}
+.ready{border:var(--line);background:var(--sa);color:#fff;border-radius:12px;padding:8px 12px;font:400 15px var(--title);animation:pulse 1.2s ease-in-out infinite;box-shadow:0 3px 13px rgba(14,28,70,.34)}
+@keyframes pulse{50%{transform:scale(1.03) rotate(-1deg)}}
+.endings{display:flex;gap:6px}
+.endings button{flex:1;font:400 14px/1.25 var(--title);border:1.5px solid rgba(255,255,255,.9);border-radius:10px;padding:6px 2px;min-height:50px;background:#fff;cursor:pointer;box-shadow:0 2px 10px rgba(14,28,70,.34)}
+.endings button.locked{background:#f1e7da;color:#a497a6;border-style:dashed;cursor:default;box-shadow:none}
+.endings span{font:12px var(--body);color:var(--dim);display:block}
+#btnMatch{width:100%;position:relative}
+#btnMatch::after{content:"";position:absolute;inset:0;border-radius:9px;background:linear-gradient(115deg,transparent 44%,rgba(255,255,255,.55) 50%,transparent 56%);background-size:300% 100%;animation:shine 2.8s linear infinite;pointer-events:none}
+@keyframes shine{0%{background-position:130% 0}100%{background-position:-130% 0}}
+
+/* 底部对话 */
+.talk{position:absolute;z-index:25;left:20px;right:20px;bottom:16px;display:flex;flex-direction:column;gap:10px;max-width:1180px;margin:0 auto}
+.mine{align-self:flex-end;max-width:60%;background:var(--gold);font-size:15px;opacity:0;transform:translateY(8px) scale(.9);transition:.2s cubic-bezier(.2,1.5,.4,1);margin-right:30px;transform-origin:90% 100%}
+.mine.on{opacity:1;transform:none}
+.mine::after{left:auto;right:36px;background:var(--gold)}
+.vn-box .deltas{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;min-height:0}
+.vn-box.sys .vn-line{color:var(--dim)}
+.row{display:flex;gap:8px;align-items:center}
+.row .inp{flex:1}
+.typing i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ink);margin-right:5px;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{30%{transform:translateY(-7px)}60%{transform:none}}
+
+/* 回看记录 */
+.drawer{position:absolute;z-index:45;left:0;top:0;bottom:0;width:min(440px,94vw);background:var(--paper);border-right:1.5px solid rgba(255,255,255,.9);box-shadow:8px 0 0 rgba(14,24,56,.25);transform:translateX(-105%);transition:transform .25s;display:flex;flex-direction:column;gap:10px;padding:16px}
+.drawer.on{transform:none}
+.log{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 6px 12px 2px}
+.msg{max-width:88%;padding:8px 12px;border:1.5px solid rgba(255,255,255,.9);border-radius:14px;background:#fff;white-space:pre-wrap;word-break:break-word;box-shadow:0 2px 10px rgba(14,28,70,.34);align-self:flex-start;user-select:text}
+.msg.me{align-self:flex-end;background:var(--gold)}
+.msg.sys{align-self:center;background:none;border:0;box-shadow:none;color:var(--dim);font-size:12.5px;text-align:center}
+.msg .deltas{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.msg .chip{font-size:12px;padding:2px 7px;box-shadow:none}
+
+/* 升段 / 关系变化横幅 */
+.banner{position:fixed;inset:0;z-index:85;display:grid;place-items:center;background:rgba(14,24,56,.6);opacity:0;pointer-events:none;transition:.25s;overflow:hidden}
+.banner.on{opacity:1;pointer-events:auto}
+.banner::before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(var(--kiki) 0 6deg,var(--gold) 6deg 12deg);opacity:.92;animation:spin 30s linear infinite}
+.banner::after{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(14,24,56,.3) 2px,transparent 2.4px);background-size:13px 13px;-webkit-mask:radial-gradient(circle,transparent 30%,#000);mask:radial-gradient(circle,transparent 30%,#000)}
+.banner .box{position:relative;z-index:1;text-align:center;transform:scale(.5) rotate(-8deg);transition:.4s cubic-bezier(.2,1.6,.4,1);padding:0 16px}
+.banner.on .box{transform:rotate(-3deg)}
+.banner .k{font:400 24px var(--title);background:var(--ink);color:#fff;display:inline-block;padding:4px 16px;border-radius:8px}
+.banner .v{font:400 clamp(54px,12vw,150px)/1.1 var(--title);color:#fff;-webkit-text-stroke:14px var(--ink);paint-order:stroke fill;text-shadow:0 8px 28px rgba(14,28,70,.34)}
+.banner .s{background:#fff;border:var(--line);border-radius:12px;padding:8px 14px;margin:6px auto 18px;max-width:520px;box-shadow:0 4px 16px rgba(14,28,70,.34);font-size:16px}
+
+@media(max-width:900px){
+  html,body{overflow:auto}
+  .scene{position:relative;min-height:100vh;display:flex;flex-direction:column;inset:auto}
+  .bg,.bg-rays,.bg-tone{position:fixed}
+  .frame{position:fixed}
+  .top{position:relative;flex-wrap:wrap;padding:12px}
+  .place{position:relative;left:auto;top:auto;margin:0 12px;align-self:flex-start}
+  .kiki{position:relative;left:auto;bottom:auto;height:auto;width:min(86vw,460px);margin:0 auto -30px}
+  .stagechip{position:relative;left:auto;top:auto;align-self:flex-start;margin:8px 12px 0}
+  .floatzone{left:50%;top:220px}
+  .talk{position:relative;left:auto;right:auto;bottom:auto;margin:0 12px}
+  .stats{position:relative;right:auto;top:auto;bottom:auto;width:auto;margin:14px 12px 20px;transform:none;overflow:visible}
+  .mine{max-width:86%}
+}
+@media(max-height:700px) and (min-width:901px){.stats{top:64px}.stats .hide-short{display:none}}
+/* ---- 手游风收尾 ---- */
+.frame,.bg-tone{display:none}
+.logo{-webkit-text-stroke:0;text-shadow:0 3px 0 rgba(8,14,36,.9),0 0 18px rgba(8,14,36,.55);transform:skewX(-6deg);letter-spacing:2px}
+.logo em{text-shadow:0 3px 0 rgba(8,14,36,.9),0 0 18px rgba(255,138,31,.8)}
+.stats{transform:none;bottom:clamp(236px,34vh,290px)}
+.stagechip{border-radius:3px 12px 3px 12px;transform:skewX(-10deg);background:linear-gradient(180deg,#ff8cc0,#ff3d8f);box-shadow:0 0 0 1px rgba(140,10,70,.5),0 5px 16px rgba(255,95,168,.55);text-shadow:0 1px 2px rgba(120,0,60,.6)}
+.badge{box-shadow:0 0 0 1px rgba(8,14,36,.4),0 0 16px rgba(255,138,31,.6)}
+.endings button{border:1px solid rgba(20,32,60,.35);border-radius:2px 10px 2px 10px;background:linear-gradient(180deg,#fff,#dbe8ff)}
+.endings button.locked{background:rgba(20,32,60,.08);border-style:dashed}
+.mine{background:linear-gradient(180deg,#7fe3ff,#2f9bff);color:#fff;border-color:rgba(255,255,255,.9);text-shadow:0 1px 2px rgba(0,40,100,.6)}
+.mine::after{background:#2f9bff}
+.vn-box.sys .vn-line{color:#b9c6e6}
+.typing i{background:#fff}
+.drawer{background:linear-gradient(180deg,rgba(238,244,255,.97),rgba(223,234,255,.97));border-right:1px solid rgba(255,255,255,.9);box-shadow:12px 0 40px rgba(8,14,36,.45);backdrop-filter:blur(8px)}
+.banner{background:rgba(6,10,28,.78);backdrop-filter:blur(8px)}
+.banner::before{background:repeating-conic-gradient(rgba(255,170,60,.28) 0 5deg,transparent 5deg 12deg);opacity:1;-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%)}
+.banner::after{background:linear-gradient(180deg,transparent 0 38%,rgba(255,138,31,.22) 38% 39%,rgba(8,14,36,.55) 39% 61%,rgba(57,213,255,.22) 61% 62%,transparent 62%);-webkit-mask:none;mask:none}
+.banner.on .box{transform:none}
+.banner .k{background:linear-gradient(180deg,var(--kiki2),var(--kiki));letter-spacing:4px;border-radius:2px 10px 2px 10px;transform:skewX(-10deg);box-shadow:0 0 18px rgba(255,138,31,.7);text-shadow:0 1px 2px rgba(120,50,0,.6)}
+.banner .v{-webkit-text-stroke:0;letter-spacing:6px;text-shadow:0 0 30px rgba(255,200,90,.9),0 0 90px rgba(255,138,31,.7),0 5px 0 rgba(8,14,36,.9);font-size:clamp(48px,9vw,120px);margin:10px 0}
+.banner .s{background:none;border:0;box-shadow:none;color:#dfe9ff;font-size:17px;letter-spacing:1px}
+/* 半身立绘/表情片左右两侧被画幅裁掉的袖子：边缘渐隐，不露硬边 */
+.kiki{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+/* 头顶留白：侧边渐隐的遮罩只盖到盒子边，呼吸/弹跳动画会让头发和轮廓光越过盒子顶被切平，所以把盒子往上加高 */
+.kiki{box-sizing:content-box;padding-top:120px}
+@media (max-width:900px){.kiki{padding-top:36px;margin-top:-20px}.stats{bottom:auto}}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="bg" id="bg"></div><div class="bg-rays"></div><div class="bg-tone"></div>
+
+  <div class="top">
+    <h1 class="logo">陪 <em>Kiki</em> 打到告白那天<small>心动出牌</small></h1>
+    <div class="spacer"></div>
+    <button class="btn alt sm" id="btnLog">聊天记录</button>
+    <span id="nbSlot"></span>
+    <button class="btn alt sm" id="btnSettings">存档与设置</button>
+  </div>
+  <div class="place tag" id="place">Kiki 的房间 · 日常</div>
+
+  <div class="kiki" id="kikiBox" aria-label="Kiki"><img id="portrait" alt="Kiki"></div>
+  <div class="stagechip" id="stageChip">搭档</div>
+  <div class="floatzone" id="floatzone"></div>
+
+  <aside class="panel stats" aria-label="状态">
+    <div class="rank">
+      <div class="badge" id="rankBadge"><b id="rankNum">1</b></div>
+      <div>
+        <div class="t" id="rankName">新人</div>
+        <div class="hint" id="rankNext">再赢 3 场升「新星」</div>
+      </div>
+    </div>
+    <div class="record"><span class="chip">胜 <b id="wins">0</b></span><span class="chip">负 <b id="losses">0</b></span><span class="chip">聊了 <b id="turns">0</b> 句</span></div>
+    <div id="readyBox" class="ready" hidden>她好像有话想对你说……再赢一场吧。</div>
+    <button class="btn big" id="btnMatch">去比赛！</button>
+    <h2>Kiki 的状态</h2>
+    <div id="meters"></div>
+    <h2 class="hide-short">告白结局</h2>
+    <div class="endings hide-short" id="endings"></div>
+    <div class="hint hide-short">好感 100 且段位到「传奇」后，赢下一局触发。熟练度最高的那一系决定她怎么告白。</div>
+  </aside>
+
+  <section class="talk" aria-label="和 Kiki 聊天">
+    <div class="bubble mine" id="mine"></div>
+    <div class="vn-box" id="vnBox">
+      <div class="vn-name" id="vnName">Kiki</div>
+      <div class="vn-line" id="vnLine" aria-live="polite"></div>
+      <div class="deltas" id="vnDeltas"></div>
+    </div>
+    <form class="row" id="chatForm" autocomplete="off">
+      <button class="btn alt mic" type="button" id="mic" title="语音输入" aria-label="语音输入">🎤</button>
+      <input class="inp" id="chatInput" maxlength="300" placeholder="和 Kiki 说点什么……聊打法、聊她，或者许个承诺" aria-label="对 Kiki 说的话">
+      <button class="btn" id="btnSend">发送</button>
+    </form>
+    <div class="hint" style="background:rgba(255,255,255,.85);border-radius:8px;padding:2px 10px;align-self:flex-start">聊打法涨熟练度，说到她心里涨好感，靠谱的承诺涨信任，安慰鼓励涨心态。重复的话不加分。</div>
+  </section>
+
+  <aside class="drawer" id="drawer"><div class="row"><h3 style="font-size:24px;flex:1">聊天记录</h3><button class="btn alt sm" id="btnLogClose">收起</button></div><div class="log" id="log"></div></aside>
+  <div class="frame"></div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<div class="banner" id="banner"><div class="box"><div class="k" id="bnK"></div><div class="v" id="bnV"></div><div class="s" id="bnS"></div><button class="btn big" id="bnOk">好！</button></div></div>
+
+<div class="modal" id="mWelcome"><div class="panel">
+  <h3 style="font-size:28px">陪 <span style="color:var(--kiki)">Kiki</span> 打到告白那天</h3>
+  <div>Kiki 是「破防对决」的卡牌选手，你是她的场边教练。<b>你不出牌，只和她说话</b>：平时聊天会改变她的状态，比赛时你在场边喊的话会影响她怎么打。</div>
+  <div>陪她从「新人」打到「传奇」。等好感满了，也许她会先开口。</div>
+  <label class="hint" for="nameInput">Kiki 怎么称呼你？（可以不填）</label>
+  <input class="inp" id="nameInput" maxlength="12" placeholder="你">
+  <button class="btn big" id="btnStart">开始</button>
+  <div class="hint">进度存在这个浏览器里，不用登录。</div>
+</div></div>
+
+<div class="modal" id="mSettings"><div class="panel">
+  <h3 style="font-size:26px">存档与设置</h3>
+  <label class="hint" for="nameEdit">Kiki 对你的称呼</label>
+  <div class="row"><input class="inp" id="nameEdit" maxlength="12"><button class="btn alt" id="btnName">保存</button></div>
+  <label class="hint" for="saveText">存档码（复制下来，换浏览器时粘贴导入）</label>
+  <textarea class="inp" id="saveText" rows="3"></textarea>
+  <div class="row"><button class="btn alt" id="btnExport">生成存档码</button><button class="btn alt" id="btnImport">导入存档码</button></div>
+  <div class="row"><button class="btn alt" id="btnTutAgain">再打一次新手练习赛</button></div>
+  <div class="row"><button class="btn danger" id="btnReset">重新开始</button><div class="spacer" style="flex:1"></div><button class="btn" id="btnClose">关闭</button></div>
+</div></div>
+
+<div class="modal" id="mTut"><div class="panel">
+  <h3 style="font-size:26px">先打一场练习赛？</h3>
+  <p style="margin:0">Kiki：「规则不难，五个回合就讲完。不计胜负，输了也不丢人。……我是说我不会输。」</p>
+  <p class="hint" style="margin:0">练习赛里她会边打边讲：三系克制、星级和加成、怎么在场边跟她说话。大约两分钟，可以随时跳过。</p>
+  <div class="row"><button class="btn big" id="btnTutGo" style="flex:1">去练习赛</button><button class="btn alt" id="btnTutSkip">我会了，跳过</button></div>
+</div></div>
+
+<script src="/web/audio/kiki-audio.js" onerror="this.remove()"></script>
+<script src="/web/home/kiki.js"></script>
+<script src="/web/common/actor.js"></script>
+<script src="/web/chat/notebook.js"></script>
+<script src="/web/event/hook.js" onerror="this.remove()"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var S=Kiki.SERIES, busy=false;
+var ENDING_NAME={zhi:"直球告白",ao:"傲娇告白",sa:"撒娇告白"};
+var DELTA_NAME={affection:"好感",trust:"信任",mood:"心态"};
+
+function toast(t,ms){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on")},ms||3000)}
+var bannerQ=[];
+function banner(k,v,s){bannerQ.push([k,v,s]);if(bannerQ.length===1)showBanner()}
+function showBanner(){var b=bannerQ[0];if(!b)return;$("bnK").textContent=b[0];$("bnV").textContent=b[1];$("bnS").textContent=b[2]||"";$("bnS").hidden=!b[2];$("banner").classList.add("on");$("bnOk").focus()}
+$("bnOk").onclick=function(){$("banner").classList.remove("on");bannerQ.shift();setTimeout(showBanner,280)};
+
+/* Kiki 说话：打字机 + 换表情 + 弹一下 */
+var typeTimer=0;
+function say(text,expr,opt){
+  opt=opt||{};
+  var box=$("vnBox"),line=$("vnLine");
+  box.classList.toggle("sys",!!opt.sys);$("vnName").textContent=opt.sys?"旁白":"Kiki";
+  $("vnDeltas").innerHTML=opt.chips||"";
+  clearInterval(typeTimer);line.textContent="";
+  var i=0,chars=Array.from(text||"");
+  typeTimer=setInterval(function(){i++;line.textContent=chars.slice(0,i).join("");if(i>=chars.length)clearInterval(typeTimer)},opt.instant?0:26);
+  // 固定台词：有录音就播它自己那条（AI 回复另外在 send 里处理）
+  if(!opt.sys&&opt.voice!==false)Kiki.audio("line",text,opt.voice||text);
+  if(expr){var img=$("portrait"),was=img.dataset.expr;Kiki.setPortrait(img,expr,opt.sys?0:Kiki.talkMs?Kiki.talkMs(text):undefined);if(was!==img.dataset.expr){var k=$("kikiBox");k.classList.remove("swap");void k.offsetWidth;k.classList.add("swap")}}
+  if(!opt.sys){var kb=$("kikiBox");kb.classList.remove("bounce");void kb.offsetWidth;kb.classList.add("bounce")}
+}
+function floatChips(d){
+  var out=chipList(d);
+  out.forEach(function(p,i){setTimeout(function(){var e=document.createElement("span");e.className="chip floaty "+(p[1]>0?"up":"down");e.textContent=p[0]+" "+(p[1]>0?"+":"")+p[1];e.style.left=(i%2*90-20)+"px";e.style.top=(i*-8)+"px";e.style.fontSize="20px";$("floatzone").appendChild(e);setTimeout(function(){e.remove()},1900)},i*180)});
+}
+function chipList(d){var out=[];if(!d)return out;["affection","trust","mood"].forEach(function(key){var v=d[key]|0;if(v)out.push([DELTA_NAME[key],v])});
+  if(d.prof)["zhi","ao","sa"].forEach(function(x){var v=d.prof[x]|0;if(v)out.push([S[x].name+"熟练",v])});return out}
+function deltaChips(d){return chipList(d).map(function(p){return '<span class="chip '+(p[1]>0?"up":"down")+'">'+p[0]+" "+(p[1]>0?"+":"")+p[1]+"</span>"}).join("")}
+
+function meter(lbl,v,color,extra){return '<div class="stat"><span class="lbl">'+lbl+'</span><div class="meter"><i style="width:'+Math.max(0,Math.min(100,v))+'%;--c:'+color+'"></i></div><span class="num">'+v+'</span></div>'+(extra?'<div class="hint">'+extra+'</div>':'')}
+
+function render(){
+  var s=Kiki.load(),k=s.kiki,st=Kiki.stage(s),nx=Kiki.nextRank(s);
+  $("stageChip").textContent=st;
+  $("rankNum").textContent=s.rank;$("rankName").textContent="段位「"+Kiki.rankName(s.rank)+"」";
+  if(nx){var span=nx.need-nx.from,p=Math.round(100*Math.max(0,Math.min(1,(s.wins-nx.from)/span)));$("rankBadge").style.setProperty("--p",p+"%");$("rankNext").textContent="再赢 "+nx.left+" 场升「"+nx.name+"」"}
+  else{$("rankBadge").style.setProperty("--p","100%");$("rankNext").textContent="最高段位，只升不降"}
+  $("wins").textContent=s.wins;$("losses").textContent=s.losses;$("turns").textContent=s.chat_turns||0;
+  var stageHint={搭档:"好感 30 进入「暧昧」",暧昧:"好感 70 进入「心照不宣」",心照不宣:"好感 100 且段位「传奇」，赢下一局她会告白",恋人:"你们在一起了"}[st];
+  $("meters").innerHTML=
+    meter("好感",k.affection,"var(--sa)",stageHint)+
+    meter("信任",k.trust,"var(--gold)",k.trust>=60?"你建议的风格，她一定采纳":"到 60，她一定听你的风格建议")+
+    meter("心态",k.mood,"var(--kiki)","现在「"+Kiki.moodLabel(k.mood)+"」，更容易抽到"+{自信:"直球",嘴硬:"傲娇",委屈:"撒娇"}[Kiki.moodLabel(k.mood)]+"牌")+
+    meter("直球",k.prof.zhi,S.zhi.color)+meter("傲娇",k.prof.ao,S.ao.color)+meter("撒娇",k.prof.sa,S.sa.color);
+  $("readyBox").hidden=!Kiki.confessionReady(s);
+  $("endings").innerHTML=["zhi","ao","sa"].map(function(t){var ok=s.endings_seen.indexOf(t)>=0;
+    return '<button class="'+(ok?"":"locked")+'" data-t="'+t+'" '+(ok?"":"disabled")+' style="'+(ok?"background:"+S[t].color+";color:#fff":"")+'">'+(ok?ENDING_NAME[t]+"<span style='color:#fff'>回看</span>":"？？？<span>"+S[t].name+"系</span>")+'</button>'}).join("");
+  Array.prototype.forEach.call($("endings").querySelectorAll("button[data-t]:not([disabled])"),function(b){b.onclick=function(){location.href=Kiki.PAGES.ending+"?type="+b.dataset.t+"&replay=1"}});
+  return s;
+}
+
+function addMsg(cls,text,deltas){
+  var d=document.createElement("div");d.className="msg "+(cls==="kiki"?"her":cls);d.textContent=text;
+  if(deltas){var chips=deltaChips(deltas);if(chips){var w=document.createElement("div");w.className="deltas";w.innerHTML=chips;d.appendChild(w)}}
+  $("log").appendChild(d);$("log").scrollTop=$("log").scrollHeight;
+}
+function restoreLog(){var l=Kiki.chatLog();l.forEach(function(m){addMsg(m.c,m.t,m.d)});return l.length}
+function logMsg(c,t,d){Kiki.pushChat({c:c,t:t,d:d||null});addMsg(c,t,d)}
+function showMine(t){var m=$("mine");m.textContent=t;m.classList.add("on");clearTimeout(m._t);m._t=setTimeout(function(){m.classList.remove("on")},6000)}
+
+async function send(text){
+  if(busy||!text)return;busy=true;$("btnSend").disabled=true;
+  var before=Kiki.load();
+  logMsg("me",text);showMine(text);
+  clearInterval(typeTimer);$("vnBox").classList.remove("sys");$("vnName").textContent="Kiki";$("vnDeltas").innerHTML="";
+  $("vnLine").innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  try{
+    var r=await Kiki.apiWithSave("/api/chat",{text:text});
+    var showD=r.egg==="backdoor"?null:r.deltas;
+    logMsg("kiki",r.reply,showD);say(r.reply,r.expression||"normal",{chips:deltaChips(showD),voice:false});Kiki.audio("say",r.reply,r.expression||"normal");
+    floatChips(showD);
+    handleEgg(r.egg);
+    var after=render();checkProgress(before,after);
+  }catch(e){say("（信号不好，Kiki 没听清。再说一次？）",null,{sys:true});logMsg("sys","没连上 Kiki："+e.message);}
+  busy=false;$("btnSend").disabled=false;if(matchMedia("(pointer:fine)").matches)$("chatInput").focus();
+}
+function handleEgg(egg){
+  if(!egg)return;
+  if(egg==="backdoor"){banner("制作者模式","你好，Miracle","好感、信任拉满，段位直升「传奇」。再赢一局，她就会告白。");logMsg("sys","制作者彩蛋已触发（每个存档一次）");}
+  var t=window.KikiNotebook&&KikiNotebook.eggText?KikiNotebook.eggText(egg):"";
+  if(egg.indexOf("detail:")===0)toast(t||"她愣了一下：你居然记得。",3600);
+  else if(egg==="promise_kept")toast(t||"说到做到。她偷偷记下了。",3600);
+  else if(t)toast(t);
+}
+function checkProgress(before,after){
+  var ui=Kiki.ui();
+  if(after.rank>(ui.rank_seen||1)&&!(after.backdoor_used&&!before.backdoor_used))banner("升段！","「"+Kiki.rankName(after.rank)+"」","累计 "+after.wins+" 胜。段位只升不降，对手会更强，Kiki 也更容易抽到高星牌。");
+  var st=Kiki.stage(after);
+  if(ui.stage_seen&&st!==ui.stage_seen&&st!=="恋人"){var order=["搭档","暧昧","心照不宣"];if(order.indexOf(st)>order.indexOf(ui.stage_seen))banner("关系变化","「"+st+"」",{暧昧:"她开始会开玩笑、偶尔试探你了。",心照不宣:"她明显在意你，但绝不会先说破。"}[st]||"")}
+  Kiki.setUi({rank_seen:Math.max(ui.rank_seen||1,after.rank),stage_seen:st});
+}
+
+/* 场景：日常在房间；赛后赢了去天台，输了在便利店门口 */
+document.addEventListener("pointerdown",function(){Kiki.audio("bgm","daily")},{once:true});
+function setScene(kind){
+  var m={home:[["manga_home"],"Kiki 的房间 · 日常"],win:[["manga_rooftop","manga_home"],"赛后 · 天台"],lose:[["manga_store","manga_home"],"赛后 · 便利店门口"]}[kind]||null;
+  if(!m)return;Kiki.art.bg($("bg"),m[0]);$("place").textContent=m[1];
+}
+function afterMatch(){
+  var q=new URLSearchParams(location.search);if(q.get("from")!=="match")return false;
+  history.replaceState(null,"",location.pathname);
+  var s=Kiki.load(),w=q.get("w");
+  if(w==="kiki"){setScene("win");var l=["赢了。哼，又不是为了你才这么拼的。","看到没？今晚炸鸡配冰可乐，你请。","这局的高光是我。你在场边……也还行吧。"];say(l[s.wins%l.length],"proud");logMsg("sys","你们赢了！累计 "+s.wins+" 胜")}
+  else if(w==="opp"){setScene("lose");say("……Bug，绝对是 bug。","sad");logMsg("sys","这局输了。她低着头，好像在等你说点什么。");toast("她低着头，好像在等你说点什么。",4200)}
+  else{setScene("home");say("平局？下次我要赢回来。","normal");logMsg("sys","平局")}
+  return true;
+}
+
+function greet(){
+  var s=Kiki.load(),n=s.player_name||"你",st=Kiki.stage(s);
+  var G=function(n){return {搭档:["来了？先说好，只聊牌。","今天练哪一系？别浪费我时间。","哦，是你。正好，陪我复盘。"],暧昧:[n==="你"?"哟，今天也来当我的教练？":"哟，"+n+"。今天也来当我的教练？","等你好久了……才没有，刚好在。"],心照不宣:[(n==="你"?"":n+"，")+"你来啦。……我是说，正好要找你复盘。","今天也想和你一起打。哼，就今天。"],恋人:[(n==="你"?"":n+"！")+"今天打几局？打完一起去天台。","我的教练兼……那个，你懂的。"]}[st]};
+  var g=G(n),k=Math.floor(Math.random()*g.length);
+  say(g[k],st==="搭档"?"normal":"happy",{voice:G("你")[k]});  // 带名字的那句播不带名字的录音
+}
+
+/* ---------- 按钮 ---------- */
+$("chatForm").onsubmit=function(e){e.preventDefault();var t=$("chatInput").value.trim();if(!t)return;$("chatInput").value="";send(t)};
+Kiki.voice($("mic"),$("chatInput"));
+var TUT_URL="/web/battle/index.html?tutorial=1";
+function offerTut(){$("mTut").classList.add("on");$("btnTutGo").focus()}
+$("btnTutGo").onclick=function(){$("mTut").classList.remove("on");wipeTo(TUT_URL)};
+$("btnTutSkip").onclick=function(){Kiki.setUi({tutorial_done:true});$("mTut").classList.remove("on")};
+$("btnTutAgain").onclick=function(){wipeTo(TUT_URL)};
+$("btnMatch").onclick=function(){var sv=Kiki.load();if(!Kiki.ui().tutorial_done&&!(sv.wins+sv.losses)){offerTut();return}$("btnMatch").disabled=true;wipeTo(Kiki.PAGES.prematch)};
+function wipeTo(url){var w=document.createElement("div");w.style.cssText="position:fixed;inset:0;z-index:99;background:var(--ink);clip-path:polygon(0 0,0 0,0 100%,0 100%);transition:clip-path .35s cubic-bezier(.6,0,.3,1)";document.body.appendChild(w);requestAnimationFrame(function(){w.style.clipPath="polygon(0 0,130% 0,100% 100%,0 100%)"});setTimeout(function(){location.href=url},360)}
+$("btnLog").onclick=function(){$("drawer").classList.toggle("on");$("log").scrollTop=$("log").scrollHeight};
+$("btnLogClose").onclick=function(){$("drawer").classList.remove("on")};
+function openSettings(){var s=Kiki.load();$("nameEdit").value=s.player_name||"你";$("saveText").value="";$("btnReset").textContent="重新开始";$("btnReset").dataset.armed="";$("mSettings").classList.add("on")}
+$("btnSettings").onclick=openSettings;
+$("btnClose").onclick=function(){$("mSettings").classList.remove("on")};
+$("mSettings").addEventListener("click",function(e){if(e.target===$("mSettings"))$("mSettings").classList.remove("on")});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"){$("mSettings").classList.remove("on");$("drawer").classList.remove("on")}});
+$("btnName").onclick=function(){var s=Kiki.load();s.player_name=$("nameEdit").value.trim().slice(0,12)||"你";Kiki.store(s);toast(s.player_name==="你"?"好，不用特别的称呼。":"好，以后叫你「"+s.player_name+"」")};
+$("btnExport").onclick=function(){$("saveText").value=Kiki.exportText();$("saveText").select();toast("存档码已生成，复制保存好")};
+$("btnImport").onclick=function(){try{Kiki.importText($("saveText").value);toast("导入成功");setTimeout(function(){location.reload()},600)}catch(e){toast("存档码不对，检查一下是不是复制完整了")}};
+$("btnReset").onclick=function(){var b=$("btnReset");if(!b.dataset.armed){b.dataset.armed="1";b.textContent="再点一次，清空全部进度";return}Kiki.reset();location.reload()};
+function start(){var s=Kiki.defaultSave();s.player_name=$("nameInput").value.trim().slice(0,12)||"你";Kiki.store(s);Kiki.setUi({rank_seen:1,stage_seen:"搭档"});$("mWelcome").classList.remove("on");greet();logMsg("sys","第一次见面。试试和她聊聊打牌吧。");setTimeout(offerTut,1600)}
+$("btnStart").onclick=start;
+$("nameInput").addEventListener("keydown",function(e){if(e.key==="Enter")start()});
+
+/* ---------- 启动 ---------- */
+if(window.KikiNotebook)try{var nb=KikiNotebook.button($("nbSlot"),"小本本")}catch(e){}
+var pend=Kiki.pendingEnding();
+if(pend&&new URLSearchParams(location.search).get("from")!=="ending"){location.replace(Kiki.PAGES.ending+"?type="+pend);return}
+setScene("home");
+Kiki.setPortrait($("portrait"),"normal",0);
+Kiki.art.preload(Kiki.EXPRS.map(Kiki.art.expr));
+if(!Kiki.hasSave()){render();$("mWelcome").classList.add("on");setTimeout(function(){$("nameInput").focus()},50);return}
+var cur=render();
+restoreLog();
+if(!afterMatch())greet();
+if(!Kiki.ui().stage_seen)Kiki.setUi({rank_seen:cur.rank,stage_seen:Kiki.stage(cur)});
+checkProgress(cur,cur);
+if(new URLSearchParams(location.search).get("from")==="ending")history.replaceState(null,"",location.pathname);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>和 Kiki 聊天 · 调试台</title>
+<style>
+:root{--bg:#110c09;--panel:#1b1410;--line:#3a2a1e;--ink:#f6ece2;--dim:#a99482;--kiki:#ff8a1f}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:10px;height:100vh;box-sizing:border-box}
+h1{margin:0;font-size:18px;color:var(--kiki)}
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:var(--dim);font-size:12px}
+.bar b{color:var(--ink)}
+#log{flex:1;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
+.m{margin:6px 0;max-width:80%;padding:6px 10px;border-radius:10px}
+.me{margin-left:auto;background:#2a1f17}.kiki{background:#2b1a0c;border:1px solid #4a2d12}
+.sys{color:var(--dim);font-size:12px;text-align:center;max-width:none}
+.why{color:var(--dim);font-size:12px;margin-top:2px}
+form{display:flex;gap:8px}input,select{flex:1;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+select{flex:none}button{background:var(--kiki);color:#110c09;border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.knb-btn{background:none;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>和 Kiki 聊天 · 调试台</h1>
+  <div class="bar" id="bar"></div>
+  <div id="log"></div>
+  <form id="f" autocomplete="off">
+    <input id="t" maxlength="300" placeholder="对 Kiki 说点什么" aria-label="对 Kiki 说的话">
+    <button>发送</button>
+  </form>
+  <div class="bar"><span id="nb"></span><button type="button" class="knb-btn" id="loss">模拟输了一场</button><button type="button" class="knb-btn" id="aff">好感 +30</button><button type="button" class="knb-btn" id="reset">清空存档</button><span>这里用的是正式存档 kiki_save。</span></div>
+</div>
+<script src="/web/home/kiki.js"></script>
+<script src="/web/chat/notebook.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)};
+function load(){try{return JSON.parse(localStorage.getItem("kiki_save"))||null}catch(e){return null}}
+function store(s){localStorage.setItem("kiki_save",JSON.stringify(s))}
+function stage(a){return a>=70?"心照不宣":a>=30?"暧昧":"搭档"}
+function bar(){var s=load()||{kiki:{affection:0,trust:0,mood:60,prof:{zhi:20,ao:20,sa:20}}},k=s.kiki;
+  $("bar").innerHTML="阶段 <b>"+stage(k.affection)+"</b> · 好感 <b>"+k.affection+"</b> · 信任 <b>"+k.trust+"</b> · 心态 <b>"+k.mood+"</b> · 直球 <b>"+k.prof.zhi+"</b> 傲娇 <b>"+k.prof.ao+"</b> 撒娇 <b>"+k.prof.sa+"</b> · 聊天 <b>"+(s.chat_turns||0)+"</b> 句"}
+function add(cls,text,why){var d=document.createElement("div");d.className="m "+cls;d.textContent=text;
+  if(why){var w=document.createElement("div");w.className="why";w.textContent=why;d.appendChild(w)}$("log").appendChild(d);$("log").scrollTop=1e9}
+function fmt(d){var o=[];[["affection","好感"],["trust","信任"],["mood","心态"]].forEach(function(p){if(d[p[0]])o.push(p[1]+(d[p[0]]>0?"+":"")+d[p[0]])});
+  var n={zhi:"直球",ao:"傲娇",sa:"撒娇"};for(var x in d.prof||{})if(d.prof[x])o.push(n[x]+(d.prof[x]>0?"+":"")+d.prof[x]);return o.join(" ")||"无变化"}
+$("f").onsubmit=async function(e){e.preventDefault();var t=$("t").value.trim();if(!t)return;$("t").value="";add("me",t);
+  try{var r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({save:load(),text:t})});
+    if(!r.ok)throw new Error("HTTP "+r.status);r=await r.json();store(r.save);
+    add("kiki",r.reply,"["+r.expression+"] "+fmt(r.deltas)+(r.reason?" · "+r.reason:""));
+    if(r.egg)add("sys",KikiNotebook.eggText(r.egg)+"（彩蛋 "+r.egg+"）");bar()}
+  catch(err){add("sys","请求失败："+err.message)}};
+$("loss").onclick=function(){var s=load();if(!s){add("sys","先聊一句建立存档");return}s.losses=(s.losses||0)+1;store(s);add("sys","（模拟输了一场：下一句先安慰她试试）")};
+$("aff").onclick=function(){var s=load();if(!s){add("sys","先聊一句建立存档");return}s.kiki.affection=Math.min(100,s.kiki.affection+30);store(s);bar()};
+$("reset").onclick=function(){localStorage.removeItem("kiki_save");$("log").innerHTML="";bar()};
+KikiNotebook.button($("nb"));bar();
+</script>
+</body>
+</html>

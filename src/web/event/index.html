@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style id="boot">html{background:#0e1530}html::before{content:"载入中…";position:fixed;inset:0;z-index:-1;display:grid;place-items:center;color:#9fd4ff;font:16px/1 system-ui,sans-serif;letter-spacing:6px;animation:bootp 1.2s ease-in-out infinite alternate}@keyframes bootp{to{opacity:.35}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>小事件 · 陪 Kiki 打到告白那天</title>
+<link rel="stylesheet" href="/web/common/font.css">
+<link rel="stylesheet" href="/web/common/manga.css">
+<style>
+html,body{overflow:hidden;background:#070a18}
+.scene{position:fixed;inset:0;overflow:hidden;overflow:clip;user-select:none}
+/* 背景：静态图慢慢推移；有动态循环片时盖在上面 */
+.bg,.bgv,.cg,.cgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg{inset:-3%;width:106%;height:106%;background:linear-gradient(180deg,#1b2550,#43306a 60%,#c9785a) center/cover;animation:pan 38s ease-in-out infinite alternate}
+@keyframes pan{0%{transform:scale(1) translate(-1%,0)}100%{transform:scale(1.06) translate(1.2%,-1%)}}
+.bgv{opacity:0;transition:opacity 1s}.bgv.on{opacity:1}
+.tint{position:absolute;inset:0;pointer-events:none;transition:background 1s}
+.fxcv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(4,6,20,.55) 100%)}
+/* 氛围色 */
+.fx-neon .tint{background:linear-gradient(180deg,rgba(20,10,60,.25),rgba(255,120,60,.08));animation:neon 5.2s steps(1) infinite}
+@keyframes neon{0%,100%{opacity:1}47%{opacity:.82}49%{opacity:1}51%{opacity:.7}53%{opacity:1}82%{opacity:.9}84%{opacity:1}}
+.fx-screen .tint{background:radial-gradient(ellipse at 62% 46%,rgba(90,170,255,.2),rgba(4,6,24,.5) 70%);animation:scr 3.4s ease-in-out infinite}
+@keyframes scr{50%{opacity:.8}}
+.fx-rain .tint{background:linear-gradient(180deg,rgba(40,60,100,.35),rgba(20,30,60,.25))}
+.fx-stars .tint{background:linear-gradient(180deg,rgba(10,14,50,.3),transparent 60%)}
+.fx-dusk .tint{background:linear-gradient(180deg,rgba(255,150,70,.2),rgba(120,50,90,.18))}
+.fx-lantern .tint{background:radial-gradient(ellipse at 50% 30%,rgba(255,170,80,.18),rgba(20,10,40,.3) 75%)}
+.fx-projector .tint{background:linear-gradient(105deg,rgba(4,6,20,.55) 0 30%,rgba(210,225,255,.13) 46%,rgba(4,6,20,.5) 66%);animation:scr 2.3s steps(3) infinite}
+.fx-leaves .tint,.fx-dust .tint{background:linear-gradient(200deg,rgba(255,200,120,.16),transparent 55%)}
+.has-loop .tint,.has-loop .fxcv{opacity:.35}
+
+/* Kiki */
+.kiki{position:absolute;z-index:5;left:50%;bottom:clamp(70px,11vh,120px);height:min(80vh,74vw);aspect-ratio:1;transform:translateX(-58%);pointer-events:none;transition:transform .9s cubic-bezier(.3,.8,.3,1),opacity .6s;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.kiki img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 16px rgba(160,210,255,.4)) drop-shadow(0 14px 18px rgba(8,14,36,.45));animation:breathe 3.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:translateY(-1%) scale(1.01,1.02)}}
+.kiki.swap img{animation:swap .28s ease-out,breathe 3.6s ease-in-out .28s infinite}
+@keyframes swap{0%{opacity:.3;transform:translateX(-14px) scale(.98)}}
+.kiki.hide{opacity:0}
+/* CG 时刻：有图放图（有片放片）；没图就把立绘推近，加上下黑边和柔光 */
+.cg,.cgv{z-index:8;opacity:0;transition:opacity 1.2s;pointer-events:none}
+.cg.on,.cgv.on{opacity:1}
+.cg.on{animation:cgpan 16s ease-out forwards}
+@keyframes cgpan{0%{transform:scale(1.08)}100%{transform:scale(1)}}
+.bars::before,.bars::after{content:"";position:absolute;left:0;right:0;height:0;background:#04050c;z-index:9;transition:height .8s}
+.bars::before{top:0}.bars::after{bottom:0}
+.cgmode .bars::before,.cgmode .bars::after{height:6vh}
+.cgmode.fake .kiki{transform:translateX(-50%) translateY(16%) scale(1.42)}
+.glow{position:absolute;inset:0;z-index:7;pointer-events:none;opacity:0;transition:opacity 1s;background:radial-gradient(ellipse at 50% 40%,rgba(255,225,190,.35),transparent 60%),radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(4,6,20,.72))}
+.cgmode.fake .glow{opacity:1}
+.flash{position:absolute;inset:0;z-index:30;background:#fff;opacity:0;pointer-events:none}
+.flash.go{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:.85}100%{opacity:0}}
+
+/* 顶部 */
+.top{position:absolute;left:0;right:0;top:0;z-index:20;display:flex;gap:10px;align-items:center;padding:14px 18px;pointer-events:none}
+.top>*{pointer-events:auto}
+.place{font-size:17px}
+.spacer{flex:1}
+/* 开场标题卡 */
+.title{position:absolute;inset:0;z-index:40;display:grid;place-items:center;background:rgba(4,6,20,.72);backdrop-filter:blur(6px);transition:opacity .7s;cursor:pointer;text-align:center}
+.title.off{opacity:0;pointer-events:none}
+.title .k{font:400 16px var(--title);letter-spacing:6px;color:var(--cy)}
+.title .v{font:400 clamp(40px,7vw,92px)/1.2 var(--title);color:#fff;letter-spacing:6px;text-shadow:0 0 30px rgba(255,160,90,.8),0 4px 0 rgba(8,14,36,.9);margin:10px 0}
+.title .s{color:#dfe9ff;letter-spacing:2px}
+.title .go{margin-top:26px;color:#9fb2dc;font-size:13px;animation:vnnext 1.2s ease-in-out infinite}
+
+/* 对话 */
+.talk{position:absolute;z-index:25;left:20px;right:20px;bottom:16px;display:flex;flex-direction:column;gap:10px;max-width:1080px;margin:0 auto}
+.vn-box{cursor:pointer}
+.vn-box.sys .vn-name{background:linear-gradient(180deg,#8fa3d6,#5a6ea8);box-shadow:none;text-shadow:none}
+.vn-box.sys .vn-line{color:#cfdaf5}
+.vn-box.me .vn-name{background:linear-gradient(180deg,#7fe3ff,#2f9bff);box-shadow:0 4px 14px rgba(47,155,255,.5)}
+.vn-box .deltas{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.row{display:flex;gap:8px;align-items:center}.row .inp{flex:1}
+.typing i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:5px;animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{30%{transform:translateY(-7px)}60%{transform:none}}
+/* 选项 */
+.choices{position:absolute;z-index:26;left:50%;top:44%;transform:translate(-50%,-50%);width:min(680px,calc(100vw - 32px));display:none;flex-direction:column;gap:12px}
+.choices.on{display:flex}
+@media(min-width:1000px){.choices{left:auto;right:5vw;transform:translateY(-50%);width:min(520px,42vw)}.picking .kiki{transform:translateX(-95%)}}
+.choices button{font:400 clamp(16px,1.6vw,20px)/1.4 var(--body);text-align:left;color:#fff;background:linear-gradient(180deg,rgba(24,36,80,.92),rgba(10,14,40,.94));border:1px solid rgba(255,255,255,.6);border-radius:3px 16px 3px 16px;padding:14px 20px 14px 46px;cursor:pointer;position:relative;box-shadow:0 8px 24px rgba(8,14,40,.5);backdrop-filter:blur(8px);animation:optin .35s cubic-bezier(.2,1.3,.4,1) backwards}
+.choices button:nth-child(2){animation-delay:.08s}.choices button:nth-child(3){animation-delay:.16s}
+@keyframes optin{0%{opacity:0;transform:translateX(-24px)}}
+.choices button::before{content:"♥";position:absolute;left:18px;top:50%;transform:translateY(-50%);color:var(--sa);font-size:17px}
+.choices button:hover,.choices button:focus-visible{border-color:var(--kiki2);background:linear-gradient(180deg,rgba(70,48,96,.95),rgba(30,18,56,.95));transform:translateX(6px)}
+.floatzone{position:absolute;z-index:27;left:50%;top:30vh;width:10px;height:10px}
+.endbar{display:none;gap:8px;align-items:center}
+.endbar.on{display:flex}
+.hintline{background:rgba(10,16,40,.7);color:#cfe0ff;border-radius:8px;padding:2px 10px;align-self:flex-start;font-size:12.5px}
+@media(max-width:900px){.kiki{height:min(60vh,96vw);bottom:110px}.talk{left:10px;right:10px;bottom:10px}.place{font-size:14px}}
+@media (prefers-reduced-motion:reduce){.bg,.cg.on{animation:none}}
+/* 头顶留白：侧边渐隐的遮罩只盖到盒子边，呼吸/弹跳动画会让头发和轮廓光越过盒子顶被切平，所以把盒子往上加高 */
+.kiki{box-sizing:content-box;padding-top:120px}
+</style>
+</head>
+<body>
+<div class="scene" id="scene">
+  <div class="bg" id="bg"></div>
+  <video class="bgv" id="bgv" muted loop playsinline preload="auto"></video>
+  <div class="tint"></div>
+  <canvas class="fxcv" id="fxcv"></canvas>
+  <div class="vig"></div>
+  <div class="kiki" id="kikiBox"><img id="portrait" alt="Kiki"></div>
+  <div class="glow"></div>
+  <img class="cg" id="cg" alt="">
+  <video class="cgv" id="cgv" muted loop playsinline preload="auto"></video>
+  <div class="bars"></div>
+  <div class="flash" id="flash"></div>
+
+  <div class="top">
+    <div class="tag place" id="place"></div>
+    <div class="spacer"></div>
+    <button class="btn alt sm" id="btnSkip">跳过剧情</button>
+    <button class="btn alt sm" id="btnBack">回去</button>
+  </div>
+
+  <div class="choices" id="choices"></div>
+  <div class="floatzone" id="floatzone"></div>
+
+  <section class="talk">
+    <div class="vn-box" id="vnBox">
+      <div class="vn-name" id="vnName">Kiki</div>
+      <div class="vn-line" id="vnLine" aria-live="polite"></div>
+      <div class="deltas" id="vnDeltas"></div>
+    </div>
+    <div class="endbar" id="endbar">
+      <form class="row" id="chatForm" autocomplete="off" style="flex:1">
+        <input class="inp" id="chatInput" maxlength="300" placeholder="就在这里，和 Kiki 再聊一会儿……" aria-label="对 Kiki 说的话">
+        <button class="btn" id="btnSend">发送</button>
+      </form>
+      <button class="btn alt" id="btnHome">一起回去</button>
+    </div>
+    <div class="hintline" id="hintline" hidden></div>
+  </section>
+
+  <div class="title" id="title"><div>
+    <div class="k" id="tK">小事件</div>
+    <div class="v" id="tV"></div>
+    <div class="s" id="tS"></div>
+    <div class="go">点一下开始</div>
+  </div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/web/audio/kiki-audio.js" onerror="this.remove()"></script>
+<script src="/web/home/kiki.js"></script>
+<script src="/web/common/actor.js"></script>
+<script src="/web/event/fx.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(id){return document.getElementById(id)};
+var q=new URLSearchParams(location.search), id=q.get("id");
+var S=Kiki.SERIES, DELTA_NAME={affection:"好感",trust:"信任",mood:"心态"};
+var save=Kiki.load(), me=save.player_name||"你";
+var ev=null, queue=[], picks=[], typing=0, typeTimer=0, fullText="", waitingChoice=false, ended=false, busy=false, cgReal=false;
+var replay=false;
+
+function toast(t,ms){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(function(){e.classList.remove("on")},ms||3200)}
+function home(){location.href=Kiki.PAGES.home+"?from=event"}
+$("btnBack").onclick=home;$("btnHome").onclick=home;
+
+function chipList(d){var out=[];if(!d)return out;["affection","trust","mood"].forEach(function(k){var v=d[k]|0;if(v)out.push([DELTA_NAME[k],v])});
+  if(d.prof)["zhi","ao","sa"].forEach(function(x){var v=d.prof[x]|0;if(v)out.push([S[x].name+"熟练",v])});return out}
+function chipsHtml(d){return chipList(d).map(function(p){return '<span class="chip '+(p[1]>0?"up":"down")+'">'+p[0]+" "+(p[1]>0?"+":"")+p[1]+"</span>"}).join("")}
+function floatChips(d){chipList(d).forEach(function(p,i){setTimeout(function(){var e=document.createElement("span");e.className="chip floaty "+(p[1]>0?"up":"down");e.textContent=p[0]+" "+(p[1]>0?"+":"")+p[1];e.style.left=(i%2*110-80)+"px";e.style.top=(i*-10)+"px";e.style.fontSize="20px";$("floatzone").appendChild(e);setTimeout(function(){e.remove()},1900)},i*180)})}
+
+/* 一句台词：who = n 旁白 / k Kiki / p 玩家 */
+function say(who,text,expr,chips){
+  var box=$("vnBox");box.classList.remove("done");
+  box.classList.toggle("sys",who==="n");box.classList.toggle("me",who==="p");
+  $("vnName").textContent=who==="n"?"旁白":who==="p"?me:"Kiki";
+  $("vnDeltas").innerHTML=chips||"";
+  var raw=String(text||"");text=raw.replace(/\{n\}/g,me);
+  clearInterval(typeTimer);fullText=text;typing=1;$("vnLine").textContent="";
+  var i=0,chars=Array.from(text);
+  typeTimer=setInterval(function(){i++;$("vnLine").textContent=chars.slice(0,i).join("");if(i>=chars.length)endType()},24);
+  if(who==="k"){
+    if(expr){var img=$("portrait"),was=img.dataset.expr;Kiki.setPortrait(img,expr,who==="k"&&Kiki.talkMs?Kiki.talkMs(text):0);if(was!==img.dataset.expr){var k=$("kikiBox");k.classList.remove("swap");void k.offsetWidth;k.classList.add("swap")}}
+    Kiki.audio("say",text,expr||"normal",raw);
+  }else if(who==="n")Kiki.audio("narrate",raw);
+  else Kiki.audio("stopVoice");
+}
+function endType(){clearInterval(typeTimer);typing=0;$("vnLine").textContent=fullText;$("vnBox").classList.add("done")}
+
+function setCG(on){
+  var sc=$("scene");
+  sc.classList.toggle("cgmode",!!on);sc.classList.toggle("fake",!!on&&!cgReal);
+  $("cg").classList.toggle("on",!!on&&cgReal);
+  $("kikiBox").classList.toggle("hide",!!on&&cgReal);
+  var v=$("cgv");
+  if(on&&cgReal&&v.dataset.ok){v.classList.add("on");v.currentTime=0;v.play().catch(function(){})}else{v.classList.remove("on");v.pause()}
+  if(on){var f=$("flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");Kiki.audio("sfx","cg")}
+}
+
+function next(){
+  if(waitingChoice||busy)return;
+  if(typing){endType();return}
+  if(!queue.length){if(!ended)finish();return}
+  var st=queue.shift();
+  if(Array.isArray(st)){say(st[0],st[1],st[2],st[3]);return}
+  if(st.cg!==undefined){setCG(!!st.cg);next();return}
+  if(st.choice){showChoice(st.choice);return}
+  next();
+}
+function showChoice(opts){
+  waitingChoice=true;var box=$("choices");box.innerHTML="";
+  opts.forEach(function(o,i){var b=document.createElement("button");b.type="button";b.textContent=o.t;b.onclick=function(){pick(opts,i)};box.appendChild(b)});
+  box.classList.add("on");$("scene").classList.add("picking");$("vnBox").classList.remove("done");
+  setTimeout(function(){var b=box.querySelector("button");if(b&&matchMedia("(pointer:fine)").matches)b.focus()},400);
+}
+function pick(opts,i){
+  var o=opts[i];picks.push(i);waitingChoice=false;$("choices").classList.remove("on");$("scene").classList.remove("picking");
+  var r=(o.r||[]).map(function(l){return l.slice()});
+  var d=replay?null:o.d;
+  if(r.length&&d)r[0][3]=chipsHtml(d);
+  if(d)floatChips(d);
+  queue=[["p",o.t.replace(/^[「]|[」]$/g,"")]].concat(r,queue);
+  next();
+}
+async function finish(){
+  ended=true;busy=true;setCG(false);
+  var total=null;
+  try{var r=await Kiki.apiWithSave("/api/event/finish",{event_id:ev.id,picks:picks});if(r&&r.first)total=r.deltas}catch(e){}
+  busy=false;
+  $("btnSkip").hidden=true;$("endbar").classList.add("on");
+  var chips=total?chipsHtml(total):"";
+  say("n",total?"「"+ev.title+"」记进了回忆里。现在可以就在这里，和她再聊一会儿。":"回忆重温完了。可以在这里和她再聊一会儿。",null,chips);
+  $("hintline").hidden=false;$("hintline").textContent="她会记得你们现在在「"+ev.place.split(" · ")[0]+"」，也记得刚才发生的事。";
+  if(matchMedia("(pointer:fine)").matches)$("chatInput").focus();
+}
+$("vnBox").onclick=next;
+$("scene").addEventListener("click",function(e){if(e.target.closest(".talk,.top,.choices,.title"))return;next()});
+document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;if(e.key===" "||e.key==="Enter"){e.preventDefault();if(!$("title").classList.contains("off"))begin();else next()}});
+$("btnSkip").onclick=function(){
+  if(ended||busy)return;
+  // 跳过：剩下的选项都选第一个之外不合适，直接跳到下一个选项或结尾
+  endType();
+  while(queue.length){var st=queue[0];if(!Array.isArray(st)&&st.choice)break;queue.shift();if(!Array.isArray(st)&&st.cg!==undefined)setCG(!!st.cg)}
+  next();
+};
+
+/* 事件结束后：在场景里自由聊天 */
+async function send(text){
+  if(busy||!text)return;busy=true;$("btnSend").disabled=true;
+  say("p",text);endType();
+  await new Promise(function(r){setTimeout(r,350)});
+  $("vnBox").classList.remove("sys","me","done");$("vnName").textContent="Kiki";$("vnDeltas").innerHTML="";
+  $("vnLine").innerHTML='<span class="typing"><i></i><i></i><i></i></span>';
+  try{
+    var r=await Kiki.apiWithSave("/api/chat",{text:text,scene:ev.id});
+    var d=r.egg==="backdoor"?null:r.deltas;
+    Kiki.pushChat({c:"me",t:text,d:null});Kiki.pushChat({c:"kiki",t:r.reply,d:d});
+    say("k",r.reply,r.expression||"normal",chipsHtml(d));floatChips(d);
+    if(r.egg&&r.egg.indexOf("detail:")===0)toast("她愣了一下：你居然记得。",3600);
+    else if(r.egg==="promise_kept")toast("说到做到。她偷偷记下了。",3600);
+  }catch(e){say("n","（信号不好，Kiki 没听清。再说一次？）")}
+  busy=false;$("btnSend").disabled=false;
+}
+$("chatForm").onsubmit=function(e){e.preventDefault();var t=$("chatInput").value.trim();if(!t)return;$("chatInput").value="";send(t)};
+
+/* 整场台词（含所有选项分支），进事件时一次性预加载语音 */
+function scriptTexts(items,out){out=out||[];(items||[]).forEach(function(st){if(Array.isArray(st))out.push(st[1]);else if(st&&st.choice)st.choice.forEach(function(o){scriptTexts(o.r,out)})});return out}
+function begin(){
+  var t=$("title");if(t.classList.contains("off"))return;t.classList.add("off");
+  Kiki.audio("bgm",ev.bgm||"daily");
+  Kiki.audio("preloadLines",scriptTexts(ev.script));
+  var v=$("bgv");if(v.dataset.ok)v.play().catch(function(){});
+  setTimeout(next,450);
+}
+$("title").onclick=begin;
+
+function setup(){
+  $("place").textContent=ev.place;$("tV").textContent=ev.title;$("tS").textContent=ev.place;
+  document.title=ev.title+" · 陪 Kiki 打到告白那天";
+  replay=(save.events_seen||[]).indexOf(ev.id)>=0;
+  $("tK").textContent=replay?"回忆 · 小事件":"小事件";
+  $("scene").classList.add("fx-"+(ev.fx||"dust"));
+  Kiki.art.bg($("bg"),ev.bg||[]);
+  Kiki.setPortrait($("portrait"),"normal",0);
+  if(window.KikiFx)KikiFx.start($("fxcv"),ev.fx||"dust");
+  // 动态背景循环片、CG 图、CG 短片：有就用，没有就退回静态图 + 氛围特效 / 立绘特写
+  Kiki.art.hasVideo("/assets/video/bg_ev_"+ev.id+".webm",function(u){if(!u)return;var v=$("bgv");v.src=u;v.dataset.ok="1";v.addEventListener("playing",function(){v.classList.add("on");$("scene").classList.add("has-loop")},{once:true});v.play().catch(function(){})});
+  Kiki.art.probe("/assets/cg/ev_"+ev.id+".webp",function(u){if(!u)return;cgReal=true;$("cg").src=u;
+    Kiki.art.hasVideo("/assets/video/cg_ev_"+ev.id+".webm",function(vu){if(!vu)return;var v=$("cgv");v.src=vu;v.dataset.ok="1"})});
+  var exprs={};ev.script.forEach(function w(st){if(Array.isArray(st)){if(st[2])exprs[st[2]]=1}else if(st.choice)st.choice.forEach(function(o){(o.r||[]).forEach(w)})});
+  Kiki.art.preload(Object.keys(exprs).map(Kiki.art.expr));
+  queue=ev.script.slice();
+}
+
+fetch("/web/event/events.json").then(function(r){return r.json()}).then(function(j){
+  ev=(j.events||[]).filter(function(e){return e.id===id})[0];
+  if(!ev||!Kiki.hasSave()){location.replace(Kiki.PAGES.home);return}
+  setup();
+}).catch(function(){location.replace(Kiki.PAGES.home)});
+})();
+</script>
+</body>
+</html>

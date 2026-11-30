@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style id="boot">html{background:#0e1530}html::before{content:"载入中…";position:fixed;inset:0;z-index:-1;display:grid;place-items:center;color:#9fd4ff;font:16px/1 system-ui,sans-serif;letter-spacing:6px;animation:bootp 1.2s ease-in-out infinite alternate}@keyframes bootp{to{opacity:.35}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>赛前 · 陪 Kiki 打到告白那天</title>
+<link rel="stylesheet" href="/web/common/font.css">
+<link rel="stylesheet" href="/web/common/manga.css">
+<link rel="stylesheet" href="prematch.css">
+</head>
+<body>
+<div class="scene">
+  <div class="bg" id="bg"></div><div class="bg-rays"></div><div class="bg-tone"></div>
+
+  <header class="top">
+    <a class="btn alt sm" href="/web/home/index.html">← 回日常</a>
+    <h1 class="ttl"><span id="stageName">新人赛</span> · 赛前准备</h1>
+    <div class="spacer"></div>
+    <button class="btn alt sm" id="btnLog">对话记录</button>
+    <button class="btn alt sm" id="reroll" title="换一个对手">换个对手</button>
+  </header>
+
+  <!-- 左：Kiki -->
+  <div class="char k" id="kikiBox"><img id="kikiImg" alt="Kiki"></div>
+  <div class="plate k"><b>Kiki</b><span id="trustTip"></span></div>
+
+  <!-- 右：对手 -->
+  <div class="char o" id="oppBox">
+    <svg viewBox="0 0 200 260" class="sil" id="oppSil"><circle cx="100" cy="80" r="44" fill="#8f7bff" stroke="#1b1420" stroke-width="5"/><path d="M20 260c0-70 36-110 80-110s80 40 80 110z" fill="#8f7bff" stroke="#1b1420" stroke-width="5"/><text x="100" y="98" text-anchor="middle" font-size="48" fill="#fff" font-weight="700">?</text></svg>
+    <img id="oppImg" alt="" class="hidden">
+  </div>
+  <div class="plate o"><b id="oppName">正在匹配对手…</b><span id="rankTag"></span></div>
+  <div class="bubble right oppbub hidden" id="greet"></div>
+
+  <!-- 中：三步 -->
+  <main class="mid">
+    <section class="panel step grow" id="stepReplay">
+      <div class="stepHead"><span class="num">1</span><h2>看录像</h2><span class="opt">可选</span><span class="spacer"></span>
+        <button class="btn alt sm hidden" id="skipBtn">跳到最后</button><button class="btn sm" id="replayBtn">看录像</button></div>
+      <div class="replay" id="replay"></div>
+    </section>
+    <div class="two">
+      <section class="panel step" id="oppCard">
+        <div class="stepHead"><span class="num">2</span><h2>情报档案</h2></div>
+        <div class="tags" id="oppTags"></div>
+        <p class="persona" id="persona"></p>
+        <div class="moodRow">对手心态 <div class="meter"><i id="oppMood" style="--c:var(--ao)"></i></div><span id="oppMoodNum">--</span></div>
+        <div class="dRow">风格：<b id="oppStyle" class="unk">？？？</b></div>
+        <ol id="habitList"></ol>
+        <div class="talkLog" id="talkLog"></div>
+      </section>
+      <section class="panel step" id="stepStyle">
+        <div class="stepHead"><span class="num">3</span><h2>建议风格</h2></div>
+        <div class="hint">出自己风格的牌 ×2，克制对手再 ×2。</div>
+        <div class="styles" id="styles">
+          <button data-s="zhi" class="sb zhi"><b>直球</b><small>全是伤害 · 克傲娇</small></button>
+          <button data-s="ao" class="sb ao"><b>傲娇</b><small>伤害+打心态 · 克撒娇</small></button>
+          <button data-s="sa" class="sb sa"><b>撒娇</b><small>伤害+回心防 · 克直球</small></button>
+          <button data-s="" class="sb none"><b>你来定</b><small>不给建议</small></button>
+        </div>
+        <button class="btn big go" id="goBtn">开打！</button>
+        <div class="decision hidden" id="decision"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- 底：对话 -->
+  <section class="talk">
+    <div class="vn-box" id="vnBox"><div class="vn-name" id="vnName">Kiki</div><div class="vn-line" id="vnLine">先看看对手是什么来头。</div></div>
+    <form class="row" id="sayForm" autocomplete="off">
+      <div class="seg" role="tablist"><button type="button" class="on" id="toKiki">对 Kiki 说</button><button type="button" id="toOpp">对对手说<small>（1 次）</small></button></div>
+      <button class="btn alt mic" type="button" id="mic" title="语音输入" aria-label="语音输入">🎤</button>
+      <input class="inp" id="sayInput" maxlength="200" placeholder="和 Kiki 边看边聊：说中对手的习惯就能解锁情报">
+      <button class="btn" id="sayBtn">说</button>
+    </form>
+  </section>
+
+  <aside class="drawer" id="drawer"><div class="row"><h3 style="font-size:24px;flex:1">赛前对话记录</h3><button class="btn alt sm" id="btnLogClose">收起</button></div><div class="log" id="kikiLog"></div></aside>
+  <div class="frame"></div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="/web/audio/kiki-audio.js" onerror="this.remove()"></script>
+<script src="/web/home/kiki.js"></script>
+<script src="/web/common/actor.js"></script>
+<script src="prematch.js"></script>
+</body>
+</html>

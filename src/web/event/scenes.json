@@ -1,0 +1,844 @@
+{
+ "version": 1,
+ "scenes": [
+  {
+   "id": "home",
+   "place": "Kiki 的房间 · 日常",
+   "bg": [
+    "manga_home"
+   ],
+   "fx": "dust",
+   "kw": [
+    "回房间",
+    "回去吧",
+    "回家",
+    "回训练室"
+   ],
+   "summary": "在你的房间兼训练室里。",
+   "loop": "bg_manga_home"
+  },
+  {
+   "id": "rooftop_fireworks",
+   "place": "天台 · 烟花夜",
+   "bg": [
+    "sc_rooftop_fireworks"
+   ],
+   "fx": "lantern",
+   "kw": [
+    "看烟花",
+    "放烟花",
+    "跨年"
+   ],
+   "summary": "在天台上，远处有人在放烟花。",
+   "loop": "bg_sc_rooftop_fireworks"
+  },
+  {
+   "id": "night_market",
+   "place": "夜市",
+   "bg": [
+    "sc_night_market"
+   ],
+   "fx": "lantern",
+   "kw": [
+    "夜市",
+    "小吃街",
+    "吃小吃",
+    "烤串"
+   ],
+   "summary": "在热闹的夜市小吃街上。",
+   "loop": "bg_sc_night_market"
+  },
+  {
+   "id": "hilltop_stars",
+   "place": "山顶观景台",
+   "bg": [
+    "sc_hilltop_stars"
+   ],
+   "fx": "stars",
+   "kw": [
+    "山顶",
+    "观景台",
+    "爬山",
+    "流星雨"
+   ],
+   "summary": "在山顶的观景台上，头顶是整片星空。",
+   "loop": "bg_sc_hilltop_stars"
+  },
+  {
+   "id": "cat_cafe",
+   "place": "猫咖",
+   "bg": [
+    "sc_cat_cafe"
+   ],
+   "fx": "dust",
+   "kw": [
+    "猫咖"
+   ],
+   "summary": "在猫咖里，到处都是猫。",
+   "loop": "bg_sc_cat_cafe"
+  },
+  {
+   "id": "training_night",
+   "place": "训练馆 · 夜",
+   "bg": [
+    "sc_training_night"
+   ],
+   "fx": "screen",
+   "kw": [
+    "训练馆",
+    "加练",
+    "陪练",
+    "练牌"
+   ],
+   "summary": "夜里在训练馆加练，只亮着牌桌上方那一盏灯。",
+   "loop": "bg_sc_training_night",
+   "hours": [
+    19,
+    5
+   ]
+  },
+  {
+   "id": "store_day",
+   "place": "便利店",
+   "bg": [
+    "sc_store_day"
+   ],
+   "fx": "dust",
+   "kw": [
+    "便利店",
+    "买饮料",
+    "买零食",
+    "草莓牛奶"
+   ],
+   "summary": "白天在便利店里挑零食和饮料。",
+   "loop": "bg_sc_store_day",
+   "hours": [
+    6,
+    18
+   ]
+  },
+  {
+   "id": "rooftop_dusk",
+   "place": "天台 · 黄昏",
+   "bg": [
+    "sc_rooftop_dusk"
+   ],
+   "fx": "dusk",
+   "kw": [
+    "天台",
+    "看夕阳",
+    "看日落",
+    "吹风"
+   ],
+   "summary": "黄昏时在天台上，太阳正落到楼群后面。",
+   "loop": "bg_sc_rooftop_dusk",
+   "hours": [
+    16,
+    19
+   ]
+  },
+  {
+   "id": "home_night",
+   "place": "Kiki 的房间 · 深夜",
+   "bg": [
+    "ev_ramen",
+    "manga_home"
+   ],
+   "fx": "screen",
+   "kw": [
+    "熬夜",
+    "通宵",
+    "写代码",
+    "泡面"
+   ],
+   "summary": "深夜在你的房间里，只开着屏幕，适合熬夜写代码。",
+   "loop": "bg_ev_ramen",
+   "hours": [
+    23,
+    5
+   ]
+  },
+  {
+   "id": "store",
+   "place": "便利店门口",
+   "bg": [
+    "ev_store",
+    "manga_store"
+   ],
+   "fx": "neon",
+   "kw": [
+    "便利店",
+    "关东煮",
+    "买饮料"
+   ],
+   "summary": "在深夜的便利店门口，卖关东煮的那家。",
+   "loop": "bg_ev_store"
+  },
+  {
+   "id": "rooftop",
+   "place": "天台",
+   "bg": [
+    "ev_rooftop",
+    "manga_rooftop"
+   ],
+   "fx": "stars",
+   "kw": [
+    "天台",
+    "看星星",
+    "看夜景",
+    "吹风"
+   ],
+   "summary": "在天台上，能看到整座城市的夜景和星星。",
+   "loop": "bg_ev_rooftop"
+  },
+  {
+   "id": "cafe",
+   "place": "街角咖啡店",
+   "bg": [
+    "ev_cafe"
+   ],
+   "fx": "dusk",
+   "kw": [
+    "咖啡",
+    "冰美式",
+    "喝点东西"
+   ],
+   "summary": "在街角的咖啡店，靠窗的位置。",
+   "loop": "bg_ev_cafe"
+  },
+  {
+   "id": "cardshop",
+   "place": "老街卡牌店",
+   "bg": [
+    "ev_cardshop"
+   ],
+   "fx": "dust",
+   "kw": [
+    "卡牌店",
+    "闪卡",
+    "买卡",
+    "老街"
+   ],
+   "summary": "在你从小逛到大的老街卡牌店里。",
+   "loop": "bg_ev_cardshop"
+  },
+  {
+   "id": "alley",
+   "place": "训练馆后巷",
+   "bg": [
+    "ev_cat"
+   ],
+   "fx": "leaves",
+   "kw": [
+    "看猫",
+    "喂猫",
+    "撸猫",
+    "橘猫",
+    "后巷"
+   ],
+   "summary": "在训练馆后巷，橘猫常来的地方。",
+   "loop": "bg_ev_cat"
+  },
+  {
+   "id": "rain",
+   "place": "雨天的街道",
+   "bg": [
+    "ev_rain"
+   ],
+   "fx": "rain",
+   "kw": [
+    "淋雨",
+    "雨里",
+    "撑伞",
+    "雨中"
+   ],
+   "summary": "在下着雨的街上，路灯映在积水里。",
+   "loop": "bg_ev_rain"
+  },
+  {
+   "id": "cinema",
+   "place": "旧电影院",
+   "bg": [
+    "ev_movie"
+   ],
+   "fx": "projector",
+   "kw": [
+    "电影",
+    "港片",
+    "影院"
+   ],
+   "summary": "在老街的旧电影院里。",
+   "loop": "bg_ev_movie"
+  },
+  {
+   "id": "festival",
+   "place": "河边祭典",
+   "bg": [
+    "ev_festival"
+   ],
+   "fx": "lantern",
+   "kw": [
+    "祭典",
+    "烟花",
+    "庙会",
+    "捞金鱼",
+    "夜市"
+   ],
+   "summary": "在河边的祭典上，到处是灯笼和摊位。",
+   "loop": "bg_ev_festival"
+  },
+  {
+   "id": "park",
+   "place": "游乐园",
+   "bg": [
+    "ev_ferris"
+   ],
+   "fx": "dusk",
+   "kw": [
+    "游乐园",
+    "摩天轮",
+    "过山车"
+   ],
+   "summary": "在黄昏的游乐园里，摩天轮就在旁边。",
+   "loop": "bg_ev_ferris"
+  },
+  {
+   "id": "lounge",
+   "place": "选手休息室",
+   "bg": [
+    "manga_prematch"
+   ],
+   "fx": "dust",
+   "kw": [
+    "休息室",
+    "后台",
+    "赛前准备"
+   ],
+   "summary": "在比赛场馆的选手休息室。",
+   "loop": "bg_manga_prematch"
+  },
+  {
+   "id": "arena",
+   "place": "比赛场馆",
+   "bg": [
+    "manga_arena"
+   ],
+   "fx": "dust",
+   "kw": [
+    "场馆",
+    "赛场",
+    "擂台",
+    "踩场"
+   ],
+   "summary": "在空着的比赛场馆里，提前来踩场。",
+   "loop": "bg_manga_arena"
+  },
+  {
+   "id": "room_morning",
+   "place": "Kiki 的房间 · 清晨",
+   "bg": [
+    "sc_room_morning"
+   ],
+   "fx": "dust",
+   "kw": [
+    "早安",
+    "早上好",
+    "起床",
+    "晨练"
+   ],
+   "summary": "清晨在你的房间里，阳光刚照进来。",
+   "loop": "bg_sc_room_morning",
+   "hours": [
+    5,
+    10
+   ]
+  },
+  {
+   "id": "room_rain",
+   "place": "Kiki 的房间 · 雨天",
+   "bg": [
+    "sc_room_rain"
+   ],
+   "fx": "rain",
+   "kw": [
+    "下雨了",
+    "听雨",
+    "雨声"
+   ],
+   "summary": "下雨天待在你的房间窗边，雨声很适合写代码。",
+   "loop": "bg_sc_room_rain"
+  },
+  {
+   "id": "riverside",
+   "place": "河堤",
+   "bg": [
+    "sc_riverside"
+   ],
+   "fx": "petals",
+   "kw": [
+    "河堤",
+    "河边",
+    "樱花",
+    "散步"
+   ],
+   "summary": "在开着樱花的河堤上散步。",
+   "loop": "bg_sc_riverside"
+  },
+  {
+   "id": "beach",
+   "place": "海边",
+   "bg": [
+    "sc_beach"
+   ],
+   "fx": "dusk",
+   "kw": [
+    "海边",
+    "看海",
+    "沙滩"
+   ],
+   "summary": "傍晚在海边，浪一阵一阵地上来。",
+   "loop": "bg_sc_beach"
+  },
+  {
+   "id": "library",
+   "place": "图书馆",
+   "bg": [
+    "sc_library"
+   ],
+   "fx": "dust",
+   "kw": [
+    "图书馆",
+    "看书",
+    "查资料",
+    "自习"
+   ],
+   "summary": "在安静的图书馆里，说话要小声。",
+   "loop": "bg_sc_library"
+  },
+  {
+   "id": "ramen_shop",
+   "place": "深夜拉面店",
+   "bg": [
+    "sc_ramen_shop"
+   ],
+   "fx": "neon",
+   "kw": [
+    "拉面",
+    "吃面",
+    "夜宵"
+   ],
+   "summary": "深夜坐在拉面店的吧台前。",
+   "loop": "bg_sc_ramen_shop"
+  },
+  {
+   "id": "station",
+   "place": "地铁站台",
+   "bg": [
+    "sc_station"
+   ],
+   "fx": "neon",
+   "kw": [
+    "地铁",
+    "车站",
+    "站台",
+    "送你回",
+    "送我回"
+   ],
+   "summary": "夜晚在地铁站台上等车。",
+   "loop": "bg_sc_station"
+  },
+  {
+   "id": "arcade",
+   "place": "游戏厅",
+   "bg": [
+    "sc_arcade"
+   ],
+   "fx": "neon",
+   "kw": [
+    "游戏厅",
+    "电玩",
+    "抓娃娃",
+    "街机"
+   ],
+   "summary": "在吵闹的游戏厅里，到处是街机和娃娃机。",
+   "loop": "bg_sc_arcade"
+  },
+  {
+   "id": "park_autumn",
+   "place": "公园",
+   "bg": [
+    "sc_park_autumn"
+   ],
+   "fx": "leaves",
+   "kw": [
+    "公园",
+    "长椅",
+    "落叶",
+    "晒太阳"
+   ],
+   "summary": "在秋天的公园里，长椅旁边都是落叶。",
+   "loop": "bg_sc_park_autumn"
+  },
+  {
+   "id": "snow_street",
+   "place": "雪夜的街道",
+   "bg": [
+    "sc_snow_street"
+   ],
+   "fx": "snow",
+   "kw": [
+    "下雪",
+    "看雪",
+    "雪景",
+    "堆雪人"
+   ],
+   "summary": "下雪的夜晚走在街上。",
+   "loop": "bg_sc_snow_street"
+  },
+  {
+   "id": "milktea",
+   "place": "奶茶店",
+   "bg": [
+    "sc_milktea"
+   ],
+   "fx": "dust",
+   "kw": [
+    "奶茶",
+    "椰果",
+    "三分糖"
+   ],
+   "summary": "在奶茶店里，你的固定点单是三分糖加椰果。",
+   "loop": "bg_sc_milktea"
+  },
+  {
+   "id": "planetarium",
+   "place": "天文馆",
+   "bg": [
+    "sc_planetarium"
+   ],
+   "fx": "stars",
+   "kw": [
+    "天文馆",
+    "星座",
+    "星象",
+    "流星"
+   ],
+   "summary": "在天文馆的穹顶下面看星空投影。",
+   "loop": "bg_sc_planetarium"
+  },
+  {
+   "id": "room_evening",
+   "place": "Kiki 的房间 · 黄昏",
+   "bg": [
+    "sc_room_evening"
+   ],
+   "fx": "dusk",
+   "kw": [
+    "晚上好",
+    "傍晚好"
+   ],
+   "summary": "黄昏时在你的房间里，夕阳从窗户照进来。",
+   "loop": "bg_sc_room_evening",
+   "hours": [
+    17,
+    19
+   ]
+  },
+  {
+   "id": "training_hall",
+   "place": "训练馆",
+   "bg": [
+    "sc_training_hall"
+   ],
+   "fx": "dust",
+   "kw": [
+    "训练馆",
+    "加练",
+    "陪练",
+    "练牌"
+   ],
+   "summary": "在训练馆的牌桌旁边练牌。",
+   "loop": "bg_sc_training_hall"
+  },
+  {
+   "id": "fried_chicken",
+   "place": "炸鸡店",
+   "bg": [
+    "sc_fried_chicken"
+   ],
+   "fx": "neon",
+   "kw": [
+    "炸鸡",
+    "冰可乐",
+    "庆祝",
+    "庆功"
+   ],
+   "summary": "在炸鸡店靠窗的位置，你赢了比赛就爱吃炸鸡配冰可乐。",
+   "loop": "bg_sc_fried_chicken"
+  },
+  {
+   "id": "cake_shop",
+   "place": "甜品店",
+   "bg": [
+    "sc_cake_shop"
+   ],
+   "fx": "dust",
+   "kw": [
+    "蛋糕",
+    "甜品",
+    "草莓"
+   ],
+   "summary": "在甜品店里，柜台里摆着草莓蛋糕。",
+   "loop": "bg_sc_cake_shop"
+  },
+  {
+   "id": "bookstore",
+   "place": "旧书店",
+   "bg": [
+    "sc_bookstore"
+   ],
+   "fx": "dust",
+   "kw": [
+    "书店",
+    "买书",
+    "旧书"
+   ],
+   "summary": "在堆满书的旧书店里。",
+   "loop": "bg_sc_bookstore"
+  },
+  {
+   "id": "bridge_night",
+   "place": "夜晚的天桥",
+   "bg": [
+    "sc_bridge_night"
+   ],
+   "fx": "neon",
+   "kw": [
+    "天桥",
+    "压马路",
+    "看车流",
+    "兜风"
+   ],
+   "summary": "夜晚站在天桥上，下面是来往的车流。",
+   "loop": "bg_sc_bridge_night"
+  },
+  {
+   "id": "aquarium",
+   "place": "水族馆",
+   "bg": [
+    "sc_aquarium"
+   ],
+   "fx": "screen",
+   "kw": [
+    "水族馆",
+    "看鱼",
+    "水母",
+    "海洋馆"
+   ],
+   "summary": "在水族馆巨大的蓝色水槽前面。",
+   "loop": "bg_sc_aquarium"
+  },
+  {
+   "id": "summer_street",
+   "place": "夏日的街道",
+   "bg": [
+    "sc_summer_street"
+   ],
+   "fx": "dust",
+   "kw": [
+    "逛街",
+    "买冰棍",
+    "冰淇淋",
+    "压马路"
+   ],
+   "summary": "夏天午后走在街上，树荫里有蝉在叫。",
+   "loop": "bg_sc_summer_street"
+  },
+  {
+   "id": "bus_stop_rain",
+   "place": "雨天的公交站",
+   "bg": [
+    "sc_bus_stop_rain"
+   ],
+   "fx": "rain",
+   "kw": [
+    "公交",
+    "等车",
+    "躲雨"
+   ],
+   "summary": "下雨天在公交站的雨棚下面等车。",
+   "loop": "bg_sc_bus_stop_rain"
+  },
+  {
+   "id": "venue_gate",
+   "place": "大赛场馆门口",
+   "bg": [
+    "sc_venue_gate"
+   ],
+   "fx": "dust",
+   "kw": [
+    "场馆门口",
+    "大赛",
+    "报到",
+    "入场"
+   ],
+   "summary": "在大赛场馆的正门口，到处挂着彩旗。",
+   "loop": "bg_sc_venue_gate"
+  },
+  {
+   "id": "room_snow",
+   "place": "Kiki 的房间 · 雪天",
+   "bg": [
+    "sc_room_snow"
+   ],
+   "fx": "snow",
+   "kw": [
+    "窝在房间",
+    "暖气",
+    "被窝",
+    "取暖"
+   ],
+   "summary": "下雪天窝在你的房间里，开着暖灯，窗外在飘雪。",
+   "loop": "bg_sc_room_snow"
+  },
+  {
+   "id": "balcony_morning",
+   "place": "阳台 · 清晨",
+   "bg": [
+    "sc_balcony_morning"
+   ],
+   "fx": "dust",
+   "kw": [
+    "阳台",
+    "浇花",
+    "晒衣服",
+    "晒被子"
+   ],
+   "summary": "清晨在阳台上，旁边是盆栽和晾着的衣服。",
+   "loop": "bg_sc_balcony_morning"
+  },
+  {
+   "id": "hotpot",
+   "place": "火锅店",
+   "bg": [
+    "sc_hotpot"
+   ],
+   "fx": "dusk",
+   "kw": [
+    "火锅",
+    "涮肉"
+   ],
+   "summary": "在火锅店的包间里，锅正冒着热气。",
+   "loop": "bg_sc_hotpot"
+  },
+  {
+   "id": "karaoke",
+   "place": "KTV 包厢",
+   "bg": [
+    "sc_karaoke"
+   ],
+   "fx": "neon",
+   "kw": [
+    "唱歌",
+    "KTV",
+    "卡拉OK",
+    "k歌"
+   ],
+   "summary": "在 KTV 包厢里，彩灯转个不停。",
+   "loop": "bg_sc_karaoke"
+  },
+  {
+   "id": "bowling",
+   "place": "保龄球馆",
+   "bg": [
+    "sc_bowling"
+   ],
+   "fx": "neon",
+   "kw": [
+    "保龄球"
+   ],
+   "summary": "在保龄球馆里。",
+   "loop": "bg_sc_bowling"
+  },
+  {
+   "id": "shrine_newyear",
+   "place": "新年的神社",
+   "bg": [
+    "sc_shrine_newyear"
+   ],
+   "fx": "lantern",
+   "kw": [
+    "神社",
+    "新年",
+    "抽签",
+    "绘马",
+    "许愿"
+   ],
+   "summary": "新年在挂满灯笼的神社里，可以抽签和写绘马。",
+   "loop": "bg_sc_shrine_newyear"
+  },
+  {
+   "id": "campus_gate",
+   "place": "学校门口",
+   "bg": [
+    "sc_campus_gate"
+   ],
+   "fx": "leaves",
+   "kw": [
+    "学校",
+    "母校",
+    "放学",
+    "校门"
+   ],
+   "summary": "在学校门口的林荫道上，正是放学的时候。",
+   "loop": "bg_sc_campus_gate"
+  },
+  {
+   "id": "seaside_train",
+   "place": "海边电车",
+   "bg": [
+    "sc_seaside_train"
+   ],
+   "fx": "dusk",
+   "kw": [
+    "电车",
+    "坐车",
+    "火车",
+    "旅行"
+   ],
+   "summary": "坐在沿海电车的车厢里，窗外就是海。",
+   "loop": "bg_sc_seaside_train"
+  },
+  {
+   "id": "airport",
+   "place": "机场",
+   "bg": [
+    "sc_airport"
+   ],
+   "fx": "dust",
+   "kw": [
+    "机场",
+    "飞机",
+    "出发",
+    "远征"
+   ],
+   "summary": "在机场的出发大厅，准备去外地比赛。",
+   "loop": "bg_sc_airport"
+  },
+  {
+   "id": "hotel_room",
+   "place": "酒店房间",
+   "bg": [
+    "sc_hotel_room"
+   ],
+   "fx": "screen",
+   "kw": [
+    "酒店",
+    "住宿",
+    "客场"
+   ],
+   "summary": "在比赛城市的酒店房间里，窗外是陌生的夜景。",
+   "loop": "bg_sc_hotel_room"
+  }
+ ]
+}

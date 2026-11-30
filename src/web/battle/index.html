@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<style id="boot">html{background:#0e1530}html::before{content:"载入中…";position:fixed;inset:0;z-index:-1;display:grid;place-items:center;color:#9fd4ff;font:16px/1 system-ui,sans-serif;letter-spacing:6px;animation:bootp 1.2s ease-in-out infinite alternate}@keyframes bootp{to{opacity:.35}}</style>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>破防对决 · 陪 Kiki 打到告白那天</title>
+<link rel="stylesheet" href="/web/common/font.css">
+<link rel="stylesheet" href="/web/common/manga.css">
+<link rel="stylesheet" href="battle.css">
+</head>
+<body>
+<div id="app">
+  <div class="bg" id="bg"></div><div class="bg-rays"></div><div class="bg-tone"></div><div class="floor"></div>
+
+  <header class="hud">
+    <div class="side k">
+      <div class="face"><img id="kFace" alt="" data-static></div>
+      <div class="bars">
+        <div class="nm"><span>Kiki</span><small id="kStyle"></small></div>
+        <div class="hp" id="kBar"><i class="lag" id="kLag"></i><i class="v" id="kHp"></i><span class="num" id="kHpT">520</span></div>
+        <div class="sub" id="kChips"></div>
+      </div>
+    </div>
+    <div class="mid">
+      <div class="round" id="roundNo">第 1 回合</div>
+      <div class="stageName" id="stage">破防对决</div>
+      <div class="hist" id="hist" title="每回合出的系：上 Kiki / 下对手"></div>
+    </div>
+    <div class="side o">
+      <div class="face"><img id="oFace" alt=""></div>
+      <div class="bars">
+        <div class="nm"><span id="oName">对手</span><small id="oTag"></small></div>
+        <div class="hp" id="oBar"><i class="lag" id="oLag"></i><i class="v" id="oHp"></i><span class="num" id="oHpT">520</span></div>
+        <div class="sub" id="oChips"></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="fighter k" id="kiki"><img id="kImg" alt="Kiki"></div>
+  <div class="fighter o" id="opp"></div>
+  <div class="status k" id="kStatus"></div><div class="status o" id="oStatus"></div>
+
+  <div class="fan k" id="hand" aria-label="Kiki 的手牌"></div><div class="fanlbl k" id="handlbl">Kiki 的手牌</div>
+  <div class="fan o" id="oppBacks" aria-label="对手的手牌"></div><div class="fanlbl o" id="backlbl">对手手牌</div>
+
+  <div class="slot" id="kSlot"></div><div class="slot" id="oSlot"></div>
+  <div class="verdict" id="verdict"></div>
+  <div class="caps" id="kFx"></div><div class="caps" id="oFx"></div>
+
+  <div class="bubble right stagebub" id="oSay"></div>
+
+  <!-- 场边：ADV 对话框（你和 Kiki 的对话）+ 输入 -->
+  <footer class="coach">
+    <div class="vn-box adv" id="adv" data-who="kiki" title="点一下跳过打字">
+      <div class="advface"><img id="advFace" alt="" data-static></div>
+      <div class="vn-name" id="advName">Kiki</div>
+      <div class="vn-line" id="advLine" aria-live="polite"></div>
+      <div class="tools">
+        <button class="qb" type="button" id="auto" title="自动进入下一回合" style="display:none">AUTO</button>
+        <button class="qb" type="button" id="fast" title="演出加速">×1</button>
+        <button class="qb" type="button" id="mute">音效</button>
+        <button class="qb" type="button" id="btnIntel">情报</button>
+        <button class="qb" type="button" id="btnLog">LOG</button>
+        <span class="demo"><button class="qb" type="button" id="dFive">五连</button><button class="qb" type="button" id="dLegend">传说</button></span>
+      </div>
+    </div>
+    <div class="planbar" id="planBar" hidden>
+      <span class="pl-tag">本轮策略</span><b id="planText">你自己看着办</b>
+      <span class="pl-stat" id="planStat"></span><span class="pl-next" id="planNext"></span>
+      <span class="pl-reply" id="planReply" hidden></span>
+    </div>
+    <div class="planchips" id="planChips"></div>
+    <form id="f" autocomplete="off">
+      <span class="who" id="coachName">你</span>
+      <button class="btn alt sm mic" type="button" id="mic" title="语音输入" aria-label="语音输入">🎤</button>
+      <input class="inp" id="say" placeholder="看着她这回合的手牌，给 Kiki 一句建议（可以不说，直接开打）" maxlength="80" aria-label="对 Kiki 喊话">
+      <button class="btn big" type="submit" id="go">开打！</button>
+    </form>
+  </footer>
+
+  <aside class="drawer" id="dIntel"><h3>对手情报</h3><div class="body" id="intel"></div><button class="btn alt sm" data-close>收起</button></aside>
+  <aside class="drawer" id="dLog"><h3>战报</h3><div class="body log" id="log" aria-live="polite"></div><button class="btn alt sm" data-close>收起</button></aside>
+  <div class="frame"></div>
+</div>
+
+<div class="result" id="result"><div class="box"><img id="rImg" alt=""><div class="r"><h1 id="rTitle"></h1><div class="bubble" id="rLine"></div><div class="stat" id="rStat"></div><div id="rBtns"></div></div></div></div>
+<div id="fatal"><div class="panel" style="max-width:420px;display:flex;flex-direction:column;gap:12px"><h3 id="fatalT">开局失败</h3><div id="fatalM"></div><a class="btn" href="/web/home/index.html" style="text-align:center;text-decoration:none">回到日常</a></div></div>
+
+<script src="/web/audio/kiki-audio.js" onerror="this.remove()"></script>
+<script src="/web/home/kiki.js"></script>
+<script src="/web/common/actor.js"></script>
+<script src="mock.js"></script>
+<script src="fx.js"></script>
+<script src="battle.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>陪 Kiki 打到告白那天</title>
+<style>
+/* 外壳页：游戏的各个页面都在里面这个 iframe 里跳转，外层文档从不重新加载。
+   魔搭的页面每次检测到应用 iframe 重新加载都会盖一层十几秒的白色遮罩；有了外壳，只有第一次进入会有。 */
+html,body{margin:0;height:100%;background:#0e1530;overflow:hidden}
+iframe{border:0;width:100%;height:100%;display:block;background:#0e1530}
+noscript a{color:#9fd4ff;font:16px system-ui;display:block;padding:24px}
+</style>
+</head>
+<body>
+<iframe id="game" title="陪 Kiki 打到告白那天" allow="microphone; autoplay; fullscreen; clipboard-write" allowfullscreen></iframe>
+<noscript><a href="/web/home/index.html">进入游戏</a></noscript>
+<script>
+(function () {
+  var f = document.getElementById("game");
+  f.src = "/web/home/index.html" + location.search + location.hash;
+  f.addEventListener("load", function () { try { document.title = f.contentDocument.title || document.title; f.contentWindow.focus(); } catch (e) {} });
+})();
+</script>
+</body>
+</html>
