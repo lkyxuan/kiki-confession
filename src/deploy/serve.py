@@ -6,6 +6,8 @@
 2. 每日上限：LLM_DAILY_CAP（默认 1800 次，按北京时间零点重置），到上限后全部走规则 AI。
 3. 启动自检：后台各打一次 LLM_MODEL 和 LLM_MODEL_FAST；模型不存在就从候选里换一个能用的。
 另加 GET /healthz 查看状态（不暴露令牌）。
+
+（作品亮点索引见仓库根目录 HIGHLIGHTS.md · 没令牌、限流、超额时游戏照样完整可玩。）
 """
 from __future__ import annotations
 

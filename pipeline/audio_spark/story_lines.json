@@ -1,0 +1,1550 @@
+{
+ "ce9842e4": {
+  "who": "n",
+  "text": "训练结束已经快十二点。回去的路上，Kiki 忽然在便利店门口停住了。",
+  "expr": "normal",
+  "where": "store"
+ },
+ "266e372f": {
+  "who": "k",
+  "text": "等一下。我要补充能量。",
+  "expr": "normal",
+  "where": "store"
+ },
+ "76eea97a": {
+  "who": "n",
+  "text": "她盯着关东煮的格子，表情比读对手的牌还认真。",
+  "expr": "normal",
+  "where": "store"
+ },
+ "4d0dc593": {
+  "who": "k",
+  "text": "萝卜、竹轮、魔芋丝……萝卜必须有。没有萝卜的关东煮不算关东煮。",
+  "expr": "proud",
+  "where": "store"
+ },
+ "6607a8ca": {
+  "who": "k",
+  "text": "两块。……你倒是挺上道。",
+  "expr": "happy",
+  "where": "store"
+ },
+ "692a5095": {
+  "who": "k",
+  "text": "先说好，这不算在你欠我的夜宵里。",
+  "expr": "proud",
+  "where": "store"
+ },
+ "867a4f03": {
+  "who": "k",
+  "text": "抄我作业？行吧。品味这种东西，跟着我学不亏。",
+  "expr": "proud",
+  "where": "store"
+ },
+ "891a6ec2": {
+  "who": "k",
+  "text": "你是教练还是我妈？",
+  "expr": "angry",
+  "where": "store"
+ },
+ "b2c848ba": {
+  "who": "k",
+  "text": "吃饱了才有力气赢。这是科学。",
+  "expr": "normal",
+  "where": "store"
+ },
+ "5087689b": {
+  "who": "n",
+  "text": "两个人坐在门口的台阶上。纸杯冒着热气，招牌的灯一闪一闪。",
+  "expr": "normal",
+  "where": "store"
+ },
+ "de4f544d": {
+  "who": "n",
+  "text": "她把最后一块萝卜戳起来，犹豫了一秒，递到你面前。",
+  "expr": "normal",
+  "where": "store"
+ },
+ "1a060148": {
+  "who": "k",
+  "text": "……看什么看。汤太烫，我吃不下了而已。",
+  "expr": "shy",
+  "where": "store"
+ },
+ "13f7dca7": {
+  "who": "k",
+  "text": "对吧？……你总算说了句人话。",
+  "expr": "happy",
+  "where": "store"
+ },
+ "5448c8c4": {
+  "who": "k",
+  "text": "谁要你的。",
+  "expr": "shy",
+  "where": "store"
+ },
+ "7e0d69c1": {
+  "who": "k",
+  "text": "……下次是哪天，说清楚。",
+  "expr": "normal",
+  "where": "store"
+ },
+ "d02d2c14": {
+  "who": "k",
+  "text": "哈？你想多了。",
+  "expr": "angry",
+  "where": "store"
+ },
+ "2e23e386": {
+  "who": "k",
+  "text": "Bug，绝对是 bug。",
+  "expr": "nervous",
+  "where": "store"
+ },
+ "bed823d6": {
+  "who": "k",
+  "text": "走了。明天的对手可不会请我吃关东煮。",
+  "expr": "normal",
+  "where": "store"
+ },
+ "432a3d67": {
+  "who": "n",
+  "text": "她走在前面半步，哼着一段听不出调子的歌。发现你在听，立刻停了。",
+  "expr": "normal",
+  "where": "store"
+ },
+ "eaf0560d": {
+  "who": "k",
+  "text": "训练完了。……喂，陪我去趟便利店。",
+  "expr": "normal",
+  "where": "store:invite"
+ },
+ "e178e812": {
+  "who": "n",
+  "text": "凌晨三点。Kiki 的屏幕还亮着，上面是今天那场比赛的出牌记录。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "7af9b285": {
+  "who": "k",
+  "text": "别吵。我在写脚本，统计他每回合换系的概率。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "b9312cac": {
+  "who": "n",
+  "text": "键盘声停了。她的肚子比她先开了口。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "1d1eaa4c": {
+  "who": "k",
+  "text": "……你什么都没听见。",
+  "expr": "nervous",
+  "where": "ramen"
+ },
+ "11e4db55": {
+  "who": "k",
+  "text": "……你怎么知道要溏心。",
+  "expr": "shy",
+  "where": "ramen"
+ },
+ "39bbe54c": {
+  "who": "k",
+  "text": "六分半钟，多一秒都不行。去吧。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "cd31a7c2": {
+  "who": "k",
+  "text": "哦？那你看这里。他连出两回合直球之后，一定换系。",
+  "expr": "proud",
+  "where": "ramen"
+ },
+ "dcc2dac8": {
+  "who": "k",
+  "text": "……你居然看得懂。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "47c22417": {
+  "who": "k",
+  "text": "凌晨三点是我脑子最清醒的时候。",
+  "expr": "angry",
+  "where": "ramen"
+ },
+ "89988a2d": {
+  "who": "k",
+  "text": "你困了你先睡。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "9ac04a65": {
+  "who": "n",
+  "text": "十分钟后，两碗泡面摆在了键盘旁边。蛋黄戳开，慢慢流进汤里。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "13bb325e": {
+  "who": "n",
+  "text": "她捧着碗，屏幕的光映在脸上，难得安静了一会儿。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "6d74e9ee": {
+  "who": "k",
+  "text": "凌晨的泡面加溏心蛋，是世界上最治愈的东西。这点我不接受反驳。",
+  "expr": "happy",
+  "where": "ramen"
+ },
+ "cc3dfac6": {
+  "who": "k",
+  "text": "喂。你明明可以回去睡的。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "910c1c3c": {
+  "who": "k",
+  "text": "……随便你。椅子在那边，别碍事。",
+  "expr": "shy",
+  "where": "ramen"
+ },
+ "e573ca06": {
+  "who": "n",
+  "text": "她把一半屏幕转向了你这边。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "488e90be": {
+  "who": "k",
+  "text": "哼，算你有职业素养。那这段代码你也看着，学着点。",
+  "expr": "proud",
+  "where": "ramen"
+ },
+ "dd0421b1": {
+  "who": "k",
+  "text": "噗。理由烂透了。",
+  "expr": "happy",
+  "where": "ramen"
+ },
+ "7f6496a3": {
+  "who": "k",
+  "text": "……不过面泡得还行。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "a88f4b3b": {
+  "who": "n",
+  "text": "窗外的天开始发灰。她打了个哈欠，还在嘴硬说不困。",
+  "expr": "normal",
+  "where": "ramen"
+ },
+ "ba338b30": {
+  "who": "k",
+  "text": "我今晚要写个脚本分析对手。……你要是不困，就过来。",
+  "expr": "normal",
+  "where": "ramen:invite"
+ },
+ "63515fc9": {
+  "who": "n",
+  "text": "Kiki 神神秘秘地把你带到训练馆后面的小巷。纸箱旁边蹲着一只圆滚滚的橘猫。",
+  "expr": "normal",
+  "where": "cat"
+ },
+ "946372a2": {
+  "who": "k",
+  "text": "它叫暂停。我起的。",
+  "expr": "happy",
+  "where": "cat"
+ },
+ "3c528740": {
+  "who": "n",
+  "text": "她蹲下去，声音忽然比平时高了八度。",
+  "expr": "normal",
+  "where": "cat"
+ },
+ "86ccf9f1": {
+  "who": "k",
+  "text": "暂停～今天有没有想我……咳。",
+  "expr": "nervous",
+  "where": "cat"
+ },
+ "fac24231": {
+  "who": "k",
+  "text": "你刚才什么都没听见。",
+  "expr": "angry",
+  "where": "cat"
+ },
+ "73b8c146": {
+  "who": "k",
+  "text": "删掉。从你脑子里删掉。",
+  "expr": "shy",
+  "where": "cat"
+ },
+ "4511f502": {
+  "who": "k",
+  "text": "……好听什么啊。",
+  "expr": "shy",
+  "where": "cat"
+ },
+ "23d76387": {
+  "who": "n",
+  "text": "橘猫闻了闻，拿脑袋蹭了一下你的手。",
+  "expr": "normal",
+  "where": "cat"
+ },
+ "61140fe3": {
+  "who": "k",
+  "text": "它居然让你摸？它连馆长都挠。",
+  "expr": "happy",
+  "where": "cat"
+ },
+ "b13732b0": {
+  "who": "k",
+  "text": "……算你通过了第一关。",
+  "expr": "proud",
+  "where": "cat"
+ },
+ "bc92bdc5": {
+  "who": "k",
+  "text": "只有一半是它。另一半是别的猫。",
+  "expr": "normal",
+  "where": "cat"
+ },
+ "669e7cd9": {
+  "who": "k",
+  "text": "等等，你怎么知道我有几百张？",
+  "expr": "nervous",
+  "where": "cat"
+ },
+ "e1ccb7fe": {
+  "who": "n",
+  "text": "她从外套口袋里摸出一小袋猫粮，动作熟练得像出牌。",
+  "expr": "normal",
+  "where": "cat"
+ },
+ "b7b9ba3b": {
+  "who": "n",
+  "text": "橘猫跳上她的膝盖，团成一团。她整个人僵住，一动不敢动，眼睛却亮得不行。",
+  "expr": "normal",
+  "where": "cat"
+ },
+ "02d6342f": {
+  "who": "k",
+  "text": "别说话。它睡着了。……帮我拍一张，快。",
+  "expr": "happy",
+  "where": "cat"
+ },
+ "1fea9c2d": {
+  "who": "k",
+  "text": "这张留着。这张也留着。",
+  "expr": "happy",
+  "where": "cat"
+ },
+ "e5315cce": {
+  "who": "k",
+  "text": "……全都留着。你拍得还行。",
+  "expr": "shy",
+  "where": "cat"
+ },
+ "16e1cc73": {
+  "who": "k",
+  "text": "谁让你拍我了！",
+  "expr": "angry",
+  "where": "cat"
+ },
+ "bf8859a1": {
+  "who": "k",
+  "text": "……发我。原图。",
+  "expr": "shy",
+  "where": "cat"
+ },
+ "c82dde24": {
+  "who": "k",
+  "text": "麻。但这是原则问题，猫睡了人不能动。",
+  "expr": "normal",
+  "where": "cat"
+ },
+ "39e5bf31": {
+  "who": "n",
+  "text": "天黑下来，橘猫伸了个懒腰走了。她揉着发麻的腿，一脸满足。",
+  "expr": "normal",
+  "where": "cat"
+ },
+ "7fa32aba": {
+  "who": "k",
+  "text": "这件事不许告诉别人。选手的弱点是机密。",
+  "expr": "proud",
+  "where": "cat"
+ },
+ "e9de7fd3": {
+  "who": "k",
+  "text": "训练馆后面有个东西，你跟我来。别问。",
+  "expr": "normal",
+  "where": "cat:invite"
+ },
+ "1bb12cc7": {
+  "who": "n",
+  "text": "输掉比赛的那天，Kiki 一路没说话。路过街角的咖啡店，她自己推门走了进去。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "ab6f29fb": {
+  "who": "k",
+  "text": "冰美式。……两杯。",
+  "expr": "sad",
+  "where": "cafe"
+ },
+ "eb291ed4": {
+  "who": "n",
+  "text": "她把平板扣在桌上，笔在指间转得飞快。杯子里的冰块一点一点化掉。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "c10622c2": {
+  "who": "k",
+  "text": "第六回合。我要是不贪那一手……Bug，绝对是 bug。",
+  "expr": "sad",
+  "where": "cafe"
+ },
+ "e5076163": {
+  "who": "k",
+  "text": "……你不骂我？",
+  "expr": "sad",
+  "where": "cafe"
+ },
+ "f2da23d5": {
+  "who": "n",
+  "text": "转笔的手停了。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "b14244b7": {
+  "who": "k",
+  "text": "哼。算你识相。",
+  "expr": "shy",
+  "where": "cafe"
+ },
+ "49c65cc7": {
+  "who": "n",
+  "text": "她看了一眼杯子，又看了你一眼。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "4b663bf3": {
+  "who": "k",
+  "text": "……冰都化了，难喝。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "a6498fc3": {
+  "who": "n",
+  "text": "但她还是喝了一大口。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "3ac5aef3": {
+  "who": "k",
+  "text": "我知道！不用你说。",
+  "expr": "angry",
+  "where": "cafe"
+ },
+ "9873e738": {
+  "who": "k",
+  "text": "……晚点再说，行吗。",
+  "expr": "sad",
+  "where": "cafe"
+ },
+ "184a753f": {
+  "who": "n",
+  "text": "窗外的路灯亮了。店里放着一首很老的歌，她的肩膀慢慢松下来。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "60d1f9be": {
+  "who": "k",
+  "text": "打牌前喝一口冰美式，是我的开机仪式。今天开机失败了。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "15b022c2": {
+  "who": "n",
+  "text": "她趴在桌上，下巴垫着手臂，从杯子后面露出半张脸看着你。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "44529f8b": {
+  "who": "k",
+  "text": "……喂。下一场，你还坐场边吗。",
+  "expr": "shy",
+  "where": "cafe"
+ },
+ "3129dec9": {
+  "who": "k",
+  "text": "……谁说要输很多场了。",
+  "expr": "shy",
+  "where": "cafe"
+ },
+ "7ed3ffb6": {
+  "who": "k",
+  "text": "下一场我赢给你看。",
+  "expr": "proud",
+  "where": "cafe"
+ },
+ "4109abc9": {
+  "who": "k",
+  "text": "这还差不多。等着，连本带利赢回来。",
+  "expr": "proud",
+  "where": "cafe"
+ },
+ "ccf03cd4": {
+  "who": "k",
+  "text": "哈？你一个教练还挑上了。",
+  "expr": "angry",
+  "where": "cafe"
+ },
+ "8e8104ad": {
+  "who": "k",
+  "text": "……开玩笑的吧。是开玩笑的吧？",
+  "expr": "nervous",
+  "where": "cafe"
+ },
+ "761a006f": {
+  "who": "n",
+  "text": "走出店门的时候，她已经重新打开了平板。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "4c7cc1f6": {
+  "who": "k",
+  "text": "第六回合，重来。你盯着我，不许我再贪。",
+  "expr": "normal",
+  "where": "cafe"
+ },
+ "fc48c0a4": {
+  "who": "k",
+  "text": "……陪我走走。别说话就行。",
+  "expr": "normal",
+  "where": "cafe:invite"
+ },
+ "c9929d9f": {
+  "who": "n",
+  "text": "升段之后的第一个休息日，Kiki 说要去「补充弹药」。目的地是老街尽头一家很旧的卡牌店。",
+  "expr": "normal",
+  "where": "cardshop"
+ },
+ "2d84df78": {
+  "who": "k",
+  "text": "这家店我从小逛到大。老板的散卡盒里，经常藏着好东西。",
+  "expr": "happy",
+  "where": "cardshop"
+ },
+ "234825e4": {
+  "who": "n",
+  "text": "她蹲在卡盒前，一张一张翻得飞快，像在洗牌。",
+  "expr": "normal",
+  "where": "cardshop"
+ },
+ "aa76f4d8": {
+  "who": "k",
+  "text": "找闪卡要看边。反光斜着走的才是真的。你也来，左边那盒归你。",
+  "expr": "normal",
+  "where": "cardshop"
+ },
+ "cb7044eb": {
+  "who": "k",
+  "text": "这张不是，这张也不是……等等，这张是！",
+  "expr": "happy",
+  "where": "cardshop"
+ },
+ "94ab632b": {
+  "who": "k",
+  "text": "你运气可以啊。归我了。",
+  "expr": "proud",
+  "where": "cardshop"
+ },
+ "0b3b6fe6": {
+  "who": "k",
+  "text": "卡用不上，思路用得上。",
+  "expr": "normal",
+  "where": "cardshop"
+ },
+ "6185f036": {
+  "who": "k",
+  "text": "你看这张的效果，就是傲娇系读牌的老祖宗。",
+  "expr": "proud",
+  "where": "cardshop"
+ },
+ "84c075d2": {
+  "who": "k",
+  "text": "不告诉你。那张谁都不给看。",
+  "expr": "nervous",
+  "where": "cardshop"
+ },
+ "b747e8dc": {
+  "who": "k",
+  "text": "……至少现在不给。",
+  "expr": "shy",
+  "where": "cardshop"
+ },
+ "6f796d3f": {
+  "who": "n",
+  "text": "柜台后的老板探出头：「小 Kiki，今天带朋友来啦？」",
+  "expr": "normal",
+  "where": "cardshop"
+ },
+ "ad405e6d": {
+  "who": "k",
+  "text": "是教练！……教练而已。",
+  "expr": "nervous",
+  "where": "cardshop"
+ },
+ "8b119e2e": {
+  "who": "n",
+  "text": "她举起一张闪卡对着窗户。彩色的反光落在她脸上，她笑得毫无防备。",
+  "expr": "normal",
+  "where": "cardshop"
+ },
+ "f50332ca": {
+  "who": "k",
+  "text": "你看这道光。小时候我能盯着看一下午。",
+  "expr": "happy",
+  "where": "cardshop"
+ },
+ "5b5eb75e": {
+  "who": "k",
+  "text": "……我自己买得起。",
+  "expr": "shy",
+  "where": "cardshop"
+ },
+ "fe62d2df": {
+  "who": "n",
+  "text": "她把卡放进了卡册最前面的那一页。",
+  "expr": "normal",
+  "where": "cardshop"
+ },
+ "9d62b9fd": {
+  "who": "k",
+  "text": "但既然你坚持。",
+  "expr": "happy",
+  "where": "cardshop"
+ },
+ "1dae741c": {
+  "who": "k",
+  "text": "一下午太久了。",
+  "expr": "happy",
+  "where": "cardshop"
+ },
+ "95c839c3": {
+  "who": "k",
+  "text": "……五分钟。就五分钟。",
+  "expr": "shy",
+  "where": "cardshop"
+ },
+ "963f4c17": {
+  "who": "k",
+  "text": "谁、谁不设防了！",
+  "expr": "angry",
+  "where": "cardshop"
+ },
+ "e065c9ad": {
+  "who": "k",
+  "text": "我一直都在读你的牌，懂吗。",
+  "expr": "nervous",
+  "where": "cardshop"
+ },
+ "993f0f89": {
+  "who": "n",
+  "text": "回去的路上，她把卡册抱在怀里，走得比来的时候慢。",
+  "expr": "normal",
+  "where": "cardshop"
+ },
+ "42cf76a6": {
+  "who": "k",
+  "text": "升段了，得补充弹药。明天陪我去趟老街。",
+  "expr": "normal",
+  "where": "cardshop:invite"
+ },
+ "f6f2c697": {
+  "who": "n",
+  "text": "训练结束，外面下起了雨。Kiki 站在屋檐下，看着雨幕没动。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "3a32d808": {
+  "who": "k",
+  "text": "我喜欢下雨天。雨声最适合写代码。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "086456db": {
+  "who": "k",
+  "text": "……但我没带伞。这是两回事。",
+  "expr": "nervous",
+  "where": "rain"
+ },
+ "00a817a8": {
+  "who": "n",
+  "text": "她看了看伞，又看了看你露在外面的肩膀。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "5ea0eb8f": {
+  "who": "k",
+  "text": "……你那边都淋到了，笨蛋。往里站。",
+  "expr": "shy",
+  "where": "rain"
+ },
+ "1466e801": {
+  "who": "k",
+  "text": "……也行。难得你懂。",
+  "expr": "happy",
+  "where": "rain"
+ },
+ "bea3fc6c": {
+  "who": "n",
+  "text": "你们在屋檐下站了十分钟，雨一点没小。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "f3f3603d": {
+  "who": "k",
+  "text": "算了，走吧。伞呢。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "a8968ff8": {
+  "who": "k",
+  "text": "你是笨蛋吗？感冒了谁坐场边。",
+  "expr": "angry",
+  "where": "rain"
+ },
+ "54fe3e35": {
+  "who": "k",
+  "text": "一起走。不许跑。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "728d47c7": {
+  "who": "n",
+  "text": "一把伞下面站两个人，比想象中挤。她的肩膀时不时碰到你的手臂。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "b49b5487": {
+  "who": "k",
+  "text": "别走那么快。……我不是说要慢慢走，是地上滑。",
+  "expr": "nervous",
+  "where": "rain"
+ },
+ "43c53b19": {
+  "who": "n",
+  "text": "路过一处积水，路灯的倒影被雨点打碎。她伸手扶住伞柄，正好握在你的手上方。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "f950748c": {
+  "who": "k",
+  "text": "你举太高了，我这边漏雨。……就这样，别动。",
+  "expr": "shy",
+  "where": "rain"
+ },
+ "092d58a4": {
+  "who": "n",
+  "text": "接下来的路，谁都没再说话。雨声很大，刚刚好。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "1159346a": {
+  "who": "k",
+  "text": "下雨天当然凉。",
+  "expr": "shy",
+  "where": "rain"
+ },
+ "4319b070": {
+  "who": "k",
+  "text": "……你的倒是挺暖的。我是说伞柄。伞柄。",
+  "expr": "nervous",
+  "where": "rain"
+ },
+ "c18ff51f": {
+  "who": "k",
+  "text": "你比我高啊！哪有让矮的人举伞的道理。",
+  "expr": "angry",
+  "where": "rain"
+ },
+ "db254980": {
+  "who": "k",
+  "text": "……一起举，行了吧。",
+  "expr": "shy",
+  "where": "rain"
+ },
+ "02a7180e": {
+  "who": "n",
+  "text": "到她楼下的时候，雨小了。她在门口站了一会儿才进去。",
+  "expr": "normal",
+  "where": "rain"
+ },
+ "7f7ae749": {
+  "who": "k",
+  "text": "明天要是还下雨……你记得带伞。带大一点的。",
+  "expr": "happy",
+  "where": "rain"
+ },
+ "db482be7": {
+  "who": "k",
+  "text": "……外面下雨了。你带伞了吗。",
+  "expr": "normal",
+  "where": "rain:invite"
+ },
+ "d8904b38": {
+  "who": "n",
+  "text": "赢下比赛的晚上，Kiki 没有回房间。她发来一条消息，只有两个字：天台。",
+  "expr": "normal",
+  "where": "rooftop"
+ },
+ "eae5e8bd": {
+  "who": "k",
+  "text": "来得挺快嘛。我可没等你，只是上来吹风。",
+  "expr": "proud",
+  "where": "rooftop"
+ },
+ "efe3e185": {
+  "who": "n",
+  "text": "栏杆外面是整座城市的灯。风把她挑染的那缕橙色吹得乱飞。",
+  "expr": "normal",
+  "where": "rooftop"
+ },
+ "10662840": {
+  "who": "k",
+  "text": "我喜欢这里。从上面看，那些赢啊输啊的事，都只有一格像素那么大。",
+  "expr": "normal",
+  "where": "rooftop"
+ },
+ "a22358f1": {
+  "who": "k",
+  "text": "当然是算的。第三回合我就读到他了。",
+  "expr": "proud",
+  "where": "rooftop"
+ },
+ "6e0ac257": {
+  "who": "k",
+  "text": "……你看出来了啊。",
+  "expr": "shy",
+  "where": "rooftop"
+ },
+ "613cae16": {
+  "who": "k",
+  "text": "……哈？你、你这台词哪儿抄的。土。",
+  "expr": "shy",
+  "where": "rooftop"
+ },
+ "8a3c5705": {
+  "who": "n",
+  "text": "她转过头去看夜景，耳朵尖红了。",
+  "expr": "normal",
+  "where": "rooftop"
+ },
+ "f8cf367a": {
+  "who": "k",
+  "text": "怕什么。怕的话就不当选手了。",
+  "expr": "proud",
+  "where": "rooftop"
+ },
+ "1ba56acd": {
+  "who": "k",
+  "text": "……你要是怕，可以站我后面。",
+  "expr": "normal",
+  "where": "rooftop"
+ },
+ "4dc33772": {
+  "who": "k",
+  "text": "那颗，最亮的，是木星。旁边那三颗连起来，是猎户的腰带。",
+  "expr": "happy",
+  "where": "rooftop"
+ },
+ "b6aa3b31": {
+  "who": "n",
+  "text": "她举起手，一颗一颗指给你看。她认得的星星，比你想的多。",
+  "expr": "normal",
+  "where": "rooftop"
+ },
+ "1c371237": {
+  "who": "n",
+  "text": "指着星星的手停在半空。她忽然转过头，发现你一直在看她。",
+  "expr": "normal",
+  "where": "rooftop"
+ },
+ "0dde4954": {
+  "who": "k",
+  "text": "……看星星啊。看我干什么。",
+  "expr": "shy",
+  "where": "rooftop"
+ },
+ "1d24e7f4": {
+  "who": "k",
+  "text": "……你这人真是。",
+  "expr": "shy",
+  "where": "rooftop"
+ },
+ "fc717a44": {
+  "who": "k",
+  "text": "那我继续讲了。不许走神。",
+  "expr": "happy",
+  "where": "rooftop"
+ },
+ "6bdcce42": {
+  "who": "k",
+  "text": "下次？口气不小。",
+  "expr": "proud",
+  "where": "rooftop"
+ },
+ "d9302e5d": {
+  "who": "k",
+  "text": "……行，记你账上了。赢了就来。",
+  "expr": "happy",
+  "where": "rooftop"
+ },
+ "55281dc2": {
+  "who": "k",
+  "text": "刚讲完！你到底有没有在听？",
+  "expr": "angry",
+  "where": "rooftop"
+ },
+ "7ced01a6": {
+  "who": "k",
+  "text": "……最亮那颗。看好了，我只再说一遍。",
+  "expr": "normal",
+  "where": "rooftop"
+ },
+ "e6aa0ae7": {
+  "who": "n",
+  "text": "城市的灯一盏一盏暗下去。她没说要走，你也没说。",
+  "expr": "normal",
+  "where": "rooftop"
+ },
+ "cb6a47f7": {
+  "who": "k",
+  "text": "今天赢了，心情好才叫你上来的。哼，又不是为了你。",
+  "expr": "happy",
+  "where": "rooftop"
+ },
+ "05855e78": {
+  "who": "k",
+  "text": "天台。",
+  "expr": "normal",
+  "where": "rooftop:invite"
+ },
+ "643541c6": {
+  "who": "n",
+  "text": "老街的旧电影院，午夜场。整个影厅只有你们两个人。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "042d687e": {
+  "who": "k",
+  "text": "这片子我看过十一遍。别担心，我不剧透。",
+  "expr": "happy",
+  "where": "movie"
+ },
+ "00007317": {
+  "who": "n",
+  "text": "放映机的光柱里浮着灰尘。银幕上的人刚张嘴，她就小声跟着念了出来。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "886e66c0": {
+  "who": "k",
+  "text": "「不如我们从头来过。」……咳。条件反射。",
+  "expr": "nervous",
+  "where": "movie"
+ },
+ "ac554f4d": {
+  "who": "k",
+  "text": "……想得美。这是收费项目。",
+  "expr": "shy",
+  "where": "movie"
+ },
+ "90dbcc76": {
+  "who": "n",
+  "text": "下一句台词出来的时候，她还是跟着念了，声音更轻。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "fe5193c6": {
+  "who": "k",
+  "text": "哼，识货。看完我给你列三个镜头，要考的。",
+  "expr": "proud",
+  "where": "movie"
+ },
+ "bd94790a": {
+  "who": "k",
+  "text": "……影厅里就我们俩！",
+  "expr": "angry",
+  "where": "movie"
+ },
+ "c01cef43": {
+  "who": "k",
+  "text": "行，不念了。你别后悔。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "709c8268": {
+  "who": "n",
+  "text": "爆米花桶放在中间。两只手同时伸进去，碰在了一起。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "0e3fa23a": {
+  "who": "n",
+  "text": "银幕的光一明一暗。她没有把手收回去，只是盯着银幕，坐得笔直。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "e1ecea41": {
+  "who": "k",
+  "text": "……看电影。别看我。",
+  "expr": "shy",
+  "where": "movie"
+ },
+ "c0536fa9": {
+  "who": "n",
+  "text": "后半场演了什么，你们大概都没看进去。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "0fb25763": {
+  "who": "k",
+  "text": "……谁稀罕。",
+  "expr": "shy",
+  "where": "movie"
+ },
+ "6cafd751": {
+  "who": "n",
+  "text": "她抓了一颗，递到你这边。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "1c3a79d4": {
+  "who": "k",
+  "text": "一人一半。别搞得我很能吃一样。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "4a89d883": {
+  "who": "k",
+  "text": "你手上也有！",
+  "expr": "angry",
+  "where": "movie"
+ },
+ "e475e3ab": {
+  "who": "k",
+  "text": "……气氛都被你毁了。Bug，绝对是 bug。",
+  "expr": "nervous",
+  "where": "movie"
+ },
+ "b355b925": {
+  "who": "n",
+  "text": "散场的灯亮起来。她伸了个懒腰，心情很好的样子。",
+  "expr": "normal",
+  "where": "movie"
+ },
+ "7bf39ec6": {
+  "who": "k",
+  "text": "第十二遍，比前十一遍好看一点。就一点。",
+  "expr": "happy",
+  "where": "movie"
+ },
+ "4a7f804a": {
+  "who": "k",
+  "text": "老街那家电影院今晚放午夜场。……票我多买了一张。",
+  "expr": "normal",
+  "where": "movie:invite"
+ },
+ "49fa80d4": {
+  "who": "n",
+  "text": "河边的祭典只办三天。Kiki 说要「去看看对手会不会在那儿摆摊」，然后穿着一身浴衣出现了。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "a58e275f": {
+  "who": "k",
+  "text": "……看什么。祭典穿浴衣是规则，跟你没关系。",
+  "expr": "shy",
+  "where": "festival"
+ },
+ "139fe9af": {
+  "who": "k",
+  "text": "……你居然看得出来。",
+  "expr": "shy",
+  "where": "festival"
+ },
+ "a6d8af10": {
+  "who": "k",
+  "text": "配了半小时。这句你当没听见。",
+  "expr": "nervous",
+  "where": "festival"
+ },
+ "35f90399": {
+  "who": "k",
+  "text": "可、可爱算什么评价。",
+  "expr": "shy",
+  "where": "festival"
+ },
+ "cefbdf0c": {
+  "who": "k",
+  "text": "……再说一遍也不是不行。",
+  "expr": "happy",
+  "where": "festival"
+ },
+ "0275f8ef": {
+  "who": "k",
+  "text": "……你是真不懂还是装的。",
+  "expr": "angry",
+  "where": "festival"
+ },
+ "a7e37d29": {
+  "who": "k",
+  "text": "算了。走，捞金鱼去。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "89cce667": {
+  "who": "n",
+  "text": "捞金鱼的摊子前，她挽起袖子，纸网破了三个，一条没捞到。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "f8beb1a7": {
+  "who": "k",
+  "text": "这纸网有问题。Bug，绝对是 bug。",
+  "expr": "angry",
+  "where": "festival"
+ },
+ "33ba1b96": {
+  "who": "n",
+  "text": "第四个纸网。一条红色的小金鱼落进了碗里。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "cc3ee2c0": {
+  "who": "k",
+  "text": "看到没！……战术指导，还算及格。",
+  "expr": "happy",
+  "where": "festival"
+ },
+ "3d052142": {
+  "who": "k",
+  "text": "草莓的？……你怎么知道我要这个。",
+  "expr": "happy",
+  "where": "festival"
+ },
+ "6a83273b": {
+  "who": "n",
+  "text": "她咬着糖葫芦，心情肉眼可见地好了。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "145ec112": {
+  "who": "n",
+  "text": "你的纸网也破了。她笑得差点把碗打翻。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "d7eeff27": {
+  "who": "k",
+  "text": "哈哈哈，你比我还烂！一人一个网，再来。",
+  "expr": "happy",
+  "where": "festival"
+ },
+ "16d9f18e": {
+  "who": "n",
+  "text": "远处有人喊了一声，人群都往河边涌。第一发烟花升了起来。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "2a18b90c": {
+  "who": "n",
+  "text": "烟花在头顶炸开，光一明一暗地落在她的侧脸上。人群里，她的手指勾住了你的袖口。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "22805cbf": {
+  "who": "k",
+  "text": "人太多了。……会走散的。",
+  "expr": "shy",
+  "where": "festival"
+ },
+ "8338d173": {
+  "who": "n",
+  "text": "她没有抽开。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "f4aad7e9": {
+  "who": "k",
+  "text": "……烟花结束之前，暂时这样。",
+  "expr": "shy",
+  "where": "festival"
+ },
+ "c0206455": {
+  "who": "k",
+  "text": "用你说。",
+  "expr": "shy",
+  "where": "festival"
+ },
+ "1317c685": {
+  "who": "k",
+  "text": "……我抓得很紧。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "00c2e58b": {
+  "who": "k",
+  "text": "分工明确。不愧是我的教练。",
+  "expr": "happy",
+  "where": "festival"
+ },
+ "b9343fdb": {
+  "who": "n",
+  "text": "最后一发烟花落下去，四周安静了一秒。她还没有松手。",
+  "expr": "normal",
+  "where": "festival"
+ },
+ "f05f1629": {
+  "who": "k",
+  "text": "今天……还不错。浴衣可不是穿给你看的。哼，又不是为了你。",
+  "expr": "shy",
+  "where": "festival"
+ },
+ "be8931ad": {
+  "who": "k",
+  "text": "河边有祭典，只办三天。……我去侦察对手，你跟着。",
+  "expr": "normal",
+  "where": "festival:invite"
+ },
+ "14cd7f18": {
+  "who": "n",
+  "text": "大赛前的最后一个休息日，Kiki 把两张游乐园的票拍在了你桌上。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "65c7291d": {
+  "who": "k",
+  "text": "赛前调整心态。这是训练的一部分，别想多。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "a7b4c7ef": {
+  "who": "n",
+  "text": "她坐了三遍过山车，面不改色。最后却在摩天轮底下站住了。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "80f9e708": {
+  "who": "k",
+  "text": "这个……我每次都想坐。每次都是一个人，就算了。",
+  "expr": "nervous",
+  "where": "ferris"
+ },
+ "bb385855": {
+  "who": "k",
+  "text": "……嗯。",
+  "expr": "shy",
+  "where": "ferris"
+ },
+ "1ded7b78": {
+  "who": "n",
+  "text": "她答得很小声，脚步却比你快。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "ef8fb553": {
+  "who": "k",
+  "text": "……安排得还挺熟练。行，等我。",
+  "expr": "happy",
+  "where": "ferris"
+ },
+ "e23eefda": {
+  "who": "k",
+  "text": "我在天台上站过多少次了！",
+  "expr": "angry",
+  "where": "ferris"
+ },
+ "0dc93c31": {
+  "who": "k",
+  "text": "不是怕高。是……一个人坐很奇怪。",
+  "expr": "nervous",
+  "where": "ferris"
+ },
+ "879ec0e2": {
+  "who": "n",
+  "text": "座舱慢慢升高。游乐园的灯一盏一盏亮起来，远处是比赛场馆的屋顶。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "baf93158": {
+  "who": "k",
+  "text": "听说在最高点许愿会灵。我小时候就信，现在也信。别笑。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "4795e01d": {
+  "who": "n",
+  "text": "座舱升到最高点，停了一下。夕阳把整个舱染成橙色。她闭上眼睛，双手合在胸前，很认真地许了个愿。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "d6f47bed": {
+  "who": "k",
+  "text": "……许完了。",
+  "expr": "shy",
+  "where": "ferris"
+ },
+ "537fd5c5": {
+  "who": "k",
+  "text": "……哈？！你、你别说出来。",
+  "expr": "shy",
+  "where": "ferris"
+ },
+ "e413094d": {
+  "who": "k",
+  "text": "说出来就不灵了。……要灵才行。",
+  "expr": "shy",
+  "where": "ferris"
+ },
+ "960e1a03": {
+  "who": "k",
+  "text": "……你这人，偶尔还挺会说话。",
+  "expr": "shy",
+  "where": "ferris"
+ },
+ "a31d0d3b": {
+  "who": "k",
+  "text": "那说好了。一起。",
+  "expr": "happy",
+  "where": "ferris"
+ },
+ "c1923073": {
+  "who": "k",
+  "text": "说出来就不灵了。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "730373bf": {
+  "who": "k",
+  "text": "……跟比赛有关。也跟比赛没关。就说这么多。",
+  "expr": "shy",
+  "where": "ferris"
+ },
+ "d1b35ba9": {
+  "who": "n",
+  "text": "座舱开始下降。她看着窗外，声音很轻。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "074d5948": {
+  "who": "k",
+  "text": "其实我还想看一次流星雨。……等打完大赛。到时候你要是有空的话。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "a8d082d2": {
+  "who": "n",
+  "text": "她没等你回答，就把脸转向了窗户。玻璃上映出来的那张脸，是红的。",
+  "expr": "normal",
+  "where": "ferris"
+ },
+ "bb0d915b": {
+  "who": "k",
+  "text": "赛前调整心态，这是训练的一部分。两张票，别想多。",
+  "expr": "normal",
+  "where": "ferris:invite"
+ },
+ "06f70c2d": {
+  "who": "n",
+  "text": "回忆重温完了。可以在这里和她再聊一会儿。",
+  "expr": "normal",
+  "where": "event:finish"
+ },
+ "c826b6ed": {
+  "who": "n",
+  "text": "拿下「传奇」的那天晚上，Kiki 把你拉上了天台。",
+  "expr": "normal",
+  "where": "ending"
+ },
+ "b3b3dfe5": {
+  "who": "n",
+  "text": "头顶划过一颗流星。她连看都没看，一直盯着你。",
+  "expr": "normal",
+  "where": "ending"
+ },
+ "976699f4": {
+  "who": "n",
+  "text": "你还没开口，她已经笑了。",
+  "expr": "normal",
+  "where": "ending"
+ },
+ "d28f4ca8": {
+  "who": "n",
+  "text": "天台上风很大。Kiki 把外套拉链拉到最上面，半天没说话。",
+  "expr": "normal",
+  "where": "ending"
+ },
+ "ececae03": {
+  "who": "n",
+  "text": "一颗流星划过。她偷偷看了你一眼，又马上转开。",
+  "expr": "normal",
+  "where": "ending"
+ },
+ "31c0f5da": {
+  "who": "n",
+  "text": "她没有改。",
+  "expr": "normal",
+  "where": "ending"
+ },
+ "1091f5ae": {
+  "who": "n",
+  "text": "天台，夜风，满天星星。Kiki 拽着你的袖子不肯放。",
+  "expr": "normal",
+  "where": "ending"
+ },
+ "b52d50bc": {
+  "who": "n",
+  "text": "她从口袋里拿出一副旧牌。最上面，是那张从不给人看的闪卡。",
+  "expr": "normal",
+  "where": "ending"
+ },
+ "8b072a34": {
+  "who": "n",
+  "text": "流星雨开始了。她把额头抵在你肩上。",
+  "expr": "normal",
+  "where": "ending"
+ },
+ "803d53ae": {
+  "who": "k",
+  "text": "……看什么看，又不是为了你才赢的。",
+  "expr": "happy",
+  "where": "battle:result"
+ },
+ "33d43bf6": {
+  "who": "k",
+  "text": "看到没？这就叫实力。炸鸡配冰可乐，你请。",
+  "expr": "happy",
+  "where": "battle:result"
+ },
+ "d6dd1106": {
+  "who": "k",
+  "text": "赢了。你在场边喊的那几句……还算有点用。",
+  "expr": "happy",
+  "where": "battle:result"
+ },
+ "2de042c3": {
+  "who": "k",
+  "text": "……Bug，绝对是 bug。你先别说话，陪我待一会儿。",
+  "expr": "sad",
+  "where": "battle:result"
+ },
+ "8e619827": {
+  "who": "k",
+  "text": "下次。下次一定赢回来。",
+  "expr": "sad",
+  "where": "battle:result"
+ },
+ "220a94f5": {
+  "who": "k",
+  "text": "……今天手感不对。才不是我菜。",
+  "expr": "sad",
+  "where": "battle:result"
+ },
+ "930e03f9": {
+  "who": "k",
+  "text": "Bug，绝对是 bug。再来一局。",
+  "expr": "normal",
+  "where": "battle:draw"
+ },
+ "21d22c8f": {
+  "who": "k",
+  "text": "赢了。哼，又不是为了你才这么拼的。",
+  "expr": "proud",
+  "where": "home:after"
+ },
+ "94b94fab": {
+  "who": "k",
+  "text": "看到没？今晚炸鸡配冰可乐，你请。",
+  "expr": "proud",
+  "where": "home:after"
+ },
+ "3071622d": {
+  "who": "k",
+  "text": "这局的高光是我。你在场边……也还行吧。",
+  "expr": "proud",
+  "where": "home:after"
+ },
+ "be958ac6": {
+  "who": "k",
+  "text": "……Bug，绝对是 bug。",
+  "expr": "sad",
+  "where": "home:after"
+ },
+ "4790e4b6": {
+  "who": "k",
+  "text": "平局？下次我要赢回来。",
+  "expr": "normal",
+  "where": "home:after"
+ },
+ "b1c9334a": {
+  "who": "k",
+  "text": "来了？先说好，只聊牌。",
+  "expr": "normal",
+  "where": "home:greet"
+ },
+ "010cd21f": {
+  "who": "k",
+  "text": "今天练哪一系？别浪费我时间。",
+  "expr": "normal",
+  "where": "home:greet"
+ },
+ "d27d00cb": {
+  "who": "k",
+  "text": "哦，是你。正好，陪我复盘。",
+  "expr": "normal",
+  "where": "home:greet"
+ },
+ "36c0768c": {
+  "who": "k",
+  "text": "哟，今天也来当我的教练？",
+  "expr": "happy",
+  "where": "home:greet"
+ },
+ "76071d91": {
+  "who": "k",
+  "text": "等你好久了……才没有，刚好在。",
+  "expr": "happy",
+  "where": "home:greet"
+ },
+ "204134ca": {
+  "who": "k",
+  "text": "你来啦。……我是说，正好要找你复盘。",
+  "expr": "happy",
+  "where": "home:greet"
+ },
+ "2b6fba6a": {
+  "who": "k",
+  "text": "今天也想和你一起打。哼，就今天。",
+  "expr": "happy",
+  "where": "home:greet"
+ },
+ "0514c22e": {
+  "who": "k",
+  "text": "今天打几局？打完一起去天台。",
+  "expr": "happy",
+  "where": "home:greet"
+ },
+ "b549f211": {
+  "who": "k",
+  "text": "我的教练兼……那个，你懂的。",
+  "expr": "happy",
+  "where": "home:greet"
+ }
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "name": "kiki_idle",
+  "image": "~/work/src2/kiki/raw_greenscreen/battle3q_idle.webp",
+  "prompt": "2D anime manga style, cel shading, clean lineart. Full body, three-quarter back view seen from behind her left shoulder, slightly high camera. A tall slender girl with long legs, about 8 heads tall, very long straight black hair with orange streaks, blunt bangs, orange square hair clip, orange-and-white cropped jacket, black shorts, black thigh-high socks, orange sneakers. She faces toward the upper right. Idle battle stance holding a fan of cards, she breathes gently, shoulders rise and fall, her long hair and jacket sway softly, legs and feet stay still. Plain flat pure green background, no shadow, no floor, static camera, her feet stay in the same place, body proportions stay the same. Seamless looping animation.",
+  "w": 704,
+  "h": 1056,
+  "out_w": 720,
+  "out_h": 1080,
+  "frames": 65,
+  "loop": true,
+  "key": "green",
+  "seed": 7,
+  "bitrate": "900k"
+ },
+ {
+  "name": "kiki_attack",
+  "image": "~/work/src2/kiki/raw_greenscreen/battle3q_idle.webp",
+  "end_image": "~/work/src2/kiki/raw_greenscreen/battle3q_attack.webp",
+  "prompt": "2D anime manga style, cel shading, clean lineart. Full body, three-quarter back view seen from behind her left shoulder, slightly high camera. A tall slender girl with long legs, about 8 heads tall, very long straight black hair with orange streaks, blunt bangs, orange square hair clip, orange-and-white cropped jacket, black shorts, black thigh-high socks, orange sneakers. She faces toward the upper right. She swings her arm forward toward the upper right and throws glowing cards, energetic attack, hair and jacket whip with the motion.Plain flat pure green background, no shadow, no floor, static camera, her feet stay in the same place, body proportions stay the same. ",
+  "w": 704,
+  "h": 1056,
+  "out_w": 720,
+  "out_h": 1080,
+  "frames": 41,
+  "key": "green",
+  "seed": 11,
+  "bitrate": "1100k"
+ },
+ {
+  "name": "kiki_hit",
+  "image": "~/work/src2/kiki/raw_greenscreen/battle3q_idle.webp",
+  "end_image": "~/work/src2/kiki/raw_greenscreen/battle3q_hit.webp",
+  "prompt": "2D anime manga style, cel shading, clean lineart. Full body, three-quarter back view seen from behind her left shoulder, slightly high camera. A tall slender girl with long legs, about 8 heads tall, very long straight black hair with orange streaks, blunt bangs, orange square hair clip, orange-and-white cropped jacket, black shorts, black thigh-high socks, orange sneakers. She faces toward the upper right. She gets hit, flinches and recoils backward, shields her face with her arm, eyes shut, hair flies.Plain flat pure green background, no shadow, no floor, static camera, her feet stay in the same place, body proportions stay the same. ",
+  "w": 704,
+  "h": 1056,
+  "out_w": 720,
+  "out_h": 1080,
+  "frames": 41,
+  "key": "green",
+  "seed": 11,
+  "bitrate": "1100k"
+ },
+ {
+  "name": "kiki_win",
+  "image": "~/work/src2/kiki/raw_greenscreen/battle3q_idle.webp",
+  "end_image": "~/work/src2/kiki/raw_greenscreen/battle3q_win.webp",
+  "prompt": "2D anime manga style, cel shading, clean lineart. Full body, three-quarter back view seen from behind her left shoulder, slightly high camera. A tall slender girl with long legs, about 8 heads tall, very long straight black hair with orange streaks, blunt bangs, orange square hair clip, orange-and-white cropped jacket, black shorts, black thigh-high socks, orange sneakers. She faces toward the upper right. She celebrates victory, turns her head back with a big smile and raises a peace sign high, cheerful.Plain flat pure green background, no shadow, no floor, static camera, her feet stay in the same place, body proportions stay the same. ",
+  "w": 704,
+  "h": 1056,
+  "out_w": 720,
+  "out_h": 1080,
+  "frames": 49,
+  "key": "green",
+  "seed": 11,
+  "bitrate": "1100k"
+ },
+ {
+  "name": "kiki_lose",
+  "image": "~/work/src2/kiki/raw_greenscreen/battle3q_idle.webp",
+  "end_image": "~/work/src2/kiki/raw_greenscreen/battle3q_lose.webp",
+  "prompt": "2D anime manga style, cel shading, clean lineart. Full body, three-quarter back view seen from behind her left shoulder, slightly high camera. A tall slender girl with long legs, about 8 heads tall, very long straight black hair with orange streaks, blunt bangs, orange square hair clip, orange-and-white cropped jacket, black shorts, black thigh-high socks, orange sneakers. She faces toward the upper right. She loses, slowly slumps down and sits on the ground hugging her knees, sulking, cards fall around her, a small gloomy cloud appears above her.Plain flat pure green background, no shadow, no floor, static camera, her feet stay in the same place, body proportions stay the same. ",
+  "w": 704,
+  "h": 1056,
+  "out_w": 720,
+  "out_h": 1080,
+  "frames": 49,
+  "key": "green",
+  "seed": 11,
+  "bitrate": "1100k"
+ },
+ {
+  "name": "arena_intro",
+  "image": "~/work/src2/bg/manga_arena_diag.webp",
+  "prompt": "2D anime manga style background art of a card-battle stadium. Cinematic slow camera push-in across the arena floor toward the upper right, crowd in the stands cheering and waving, colorful pennant flags and banners flutter in the wind, stadium spotlights sweep and flare, sparkles drift, clouds move across the blue sky. No people in the foreground.",
+  "w": 1280,
+  "h": 720,
+  "frames": 89,
+  "seed": 3,
+  "bitrate": "2000k"
+ }
+]

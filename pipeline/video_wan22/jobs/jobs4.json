@@ -1,0 +1,38 @@
+[
+ {
+  "name": "bg_ev_store",
+  "image": "~/work/src2/bg/manga_store.webp",
+  "prompt": "2D anime manga style background art, static camera, no people, no characters. Seamless looping animation with gentle ambient motion. Convenience store at night: neon sign flickers softly, steam rises gently from the oden pot, fluorescent lights hum.",
+  "w": 1280,
+  "h": 720,
+  "frames": 113,
+  "loop": true,
+  "seed": 9,
+  "bitrate": "1600k",
+  "neg": "人物，人，角色，镜头移动，变形，模糊，低质量，3D，写实，文字，字幕"
+ },
+ {
+  "name": "bg_ev_ramen",
+  "image": "~/work/src2/bg/manga_home.webp",
+  "prompt": "2D anime manga style background art, static camera, no people, no characters. Seamless looping animation with gentle ambient motion. Cozy room at night: faint flicker of a screen glow, soft light shifts, slight curtain sway.",
+  "w": 1280,
+  "h": 720,
+  "frames": 113,
+  "loop": true,
+  "seed": 9,
+  "bitrate": "1600k",
+  "neg": "人物，人，角色，镜头移动，变形，模糊，低质量，3D，写实，文字，字幕"
+ },
+ {
+  "name": "bg_ev_rooftop",
+  "image": "~/work/src2/bg/manga_rooftop.webp",
+  "prompt": "2D anime manga style background art, static camera, no people, no characters. Seamless looping animation with gentle ambient motion. Rooftop at night: city lights twinkle in the distance, string lights sway slightly, clouds drift slowly across the sky.",
+  "w": 1280,
+  "h": 720,
+  "frames": 113,
+  "loop": true,
+  "seed": 9,
+  "bitrate": "1600k",
+  "neg": "人物，人，角色，镜头移动，变形，模糊，低质量，3D，写实，文字，字幕"
+ }
+]

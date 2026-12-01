@@ -12,6 +12,8 @@ persona（app.py 传入）：
   对手：Opponent（"persona","habits","temper","style","name"...）
 心态只影响性格和打法倾向（决策记录 03:08：心态不再决定能看到多少信息）；
 信息只来自 view（基础信息 + 偷看）和 persona 里的情报。
+
+（作品亮点索引见仓库根目录 HIGHLIGHTS.md · 大模型只能从程序列出的合法编号里选，杜绝非法出牌；超时或乱答走本地启发式。）
 """
 from __future__ import annotations
 

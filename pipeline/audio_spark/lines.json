@@ -1,0 +1,377 @@
+{
+ "_说明": "Kiki 全部预生成台词。id = 文件名（voice/<id>.mp3）。emo 对应 persona.EXPRESSIONS（happy shy angry sad proud nervous normal）。",
+ "skill": {
+  "skill_zhi1": [
+   "打直球！拐弯抹角什么的，我才不会。",
+   "proud"
+  ],
+  "skill_zhi2": [
+   "当面说清楚！傲娇对我没用的。",
+   "proud"
+  ],
+  "skill_zhi3": [
+   "深情告白，再来一次！我说的都是真心话。",
+   "happy"
+  ],
+  "skill_zhi4": [
+   "全垒打告白！手牌全部押上，一张都不留！",
+   "angry"
+  ],
+  "skill_zhi5": [
+   "命中注定，懂吗？就算被克制，赢的也是我。",
+   "proud"
+  ],
+  "skill_ao1": [
+   "哼！你下回合少抽一张，活该。",
+   "angry"
+  ],
+  "skill_ao2": [
+   "才不是呢……我只是，顺便看一眼你的牌而已。",
+   "shy"
+  ],
+  "skill_ao3": [
+   "口是心非？那是你看错了，我出的才不是撒娇。",
+   "proud"
+  ],
+  "skill_ao4": [
+   "冷战开始。下回合，你只准出一张。",
+   "angry"
+  ],
+  "skill_ao5": [
+   "绝对零度。你的心态，归零了哦。",
+   "proud"
+  ],
+  "skill_sa1": [
+   "拜托嘛……再给我一点点勇气就好。",
+   "shy"
+  ],
+  "skill_sa2": [
+   "委屈巴巴……你欺负我，我要加倍回血！",
+   "sad"
+  ],
+  "skill_sa3": [
+   "抱抱！下一张牌，一定是好牌。",
+   "happy"
+  ],
+  "skill_sa4": [
+   "贴贴～血量满了也要继续贴！",
+   "happy"
+  ],
+  "skill_sa5": [
+   "撒娇核爆！准备好了吗？我要撒娇了哦！",
+   "happy"
+  ]
+ },
+ "battle": {
+  "bark_start_1": [
+   "开打了。看好了，我只演示一次。",
+   "proud"
+  ],
+  "bark_start_2": [
+   "哼，又不是为了你。……但是这局，我赢定了。",
+   "proud"
+  ],
+  "bark_start_3": [
+   "好，来吧！今天的手感，很不错哦。",
+   "happy"
+  ],
+  "bark_hit_1": [
+   "就是现在！",
+   "angry"
+  ],
+  "bark_hit_2": [
+   "吃我一招！",
+   "angry"
+  ],
+  "bark_hit_3": [
+   "命中！",
+   "proud"
+  ],
+  "bark_hurt_1": [
+   "呜……还没完呢！",
+   "sad"
+  ],
+  "bark_hurt_2": [
+   "Bug，绝对是 bug。",
+   "nervous"
+  ],
+  "bark_win_1": [
+   "赢了！……刚才那是实力，不是运气。",
+   "proud"
+  ],
+  "bark_win_2": [
+   "哼，又不是为了你。……不过，你可以夸我一下。",
+   "shy"
+  ],
+  "bark_lose_1": [
+   "Bug，绝对是 bug。……再来一局。",
+   "sad"
+  ],
+  "bark_lose_2": [
+   "……别看我。下一局，我一定赢回来。",
+   "sad"
+  ],
+  "bark_five": [
+   "五连！这手牌，完美！",
+   "happy"
+  ],
+  "bark_legend": [
+   "传说降临！给我好好看着！",
+   "proud"
+  ]
+ },
+ "ending": {
+  "end_zhi_1": [
+   "别说话。我想了很久，今天必须一口气说完。",
+   "nervous"
+  ],
+  "end_zhi_2": [
+   "我打牌只走直球，那这件事也直说吧。",
+   "normal"
+  ],
+  "end_zhi_3": [
+   "我喜欢你。不是搭档那种喜欢。",
+   "shy"
+  ],
+  "end_zhi_4": [
+   "第一次赢比赛那天，我买了这个暂停键发夹。今天我想按一下暂停，就停在这一秒。",
+   "shy"
+  ],
+  "end_zhi_5": [
+   "……所以，你的回答呢？我数到三。一、二——",
+   "nervous"
+  ],
+  "end_zhi_final": [
+   "我就知道。命中注定，对吧？",
+   "happy"
+  ],
+  "end_ao_1": [
+   "先说好，叫你上来只是因为这里信号好。",
+   "angry"
+  ],
+  "end_ao_2": [
+   "流星雨什么的……顺便看看而已。哼，又不是为了你。",
+   "angry"
+  ],
+  "end_ao_3": [
+   "……我手机里给你的备注名，改过好几次了。",
+   "shy"
+  ],
+  "end_ao_4": [
+   "最新那个是「喜欢的人」。Bug，绝对是 bug，我等下就改回来。",
+   "nervous"
+  ],
+  "end_ao_5": [
+   "看什么看！你要是敢说不，我就对你用「绝对零度」。",
+   "shy"
+  ],
+  "end_ao_final": [
+   "……笨蛋。我喜欢你，听清楚了没有。",
+   "shy"
+  ],
+  "end_sa_1": [
+   "喂～你说，在最高的地方许愿，是不是真的会灵？",
+   "happy"
+  ],
+  "end_sa_2": [
+   "爷爷送我第一副牌的时候说，遇到想一直一起打牌的人，就把它给他看。",
+   "shy"
+  ],
+  "end_sa_3": [
+   "喏，给你看。只给你看。",
+   "shy"
+  ],
+  "end_sa_4": [
+   "拜托嘛……你先说喜欢我，好不好。",
+   "sad"
+  ],
+  "end_sa_5": [
+   "……算了，等不及了。",
+   "happy"
+  ],
+  "end_sa_final": [
+   "我喜欢你。抱抱，就现在。",
+   "happy"
+  ]
+ },
+ "chat": {
+  "chat_angry_1": [
+   "哈？你再说一遍试试。",
+   "angry"
+  ],
+  "chat_angry_2": [
+   "哼！不理你了。",
+   "angry"
+  ],
+  "chat_angry_3": [
+   "行，你行你上。",
+   "angry"
+  ],
+  "chat_angry_4": [
+   "你是不是故意的？",
+   "angry"
+  ],
+  "chat_angry_5": [
+   "再这样我就用冷战了哦。",
+   "angry"
+  ],
+  "chat_happy_1": [
+   "嘿嘿，算你会说话。",
+   "happy"
+  ],
+  "chat_happy_2": [
+   "好呀好呀！",
+   "happy"
+  ],
+  "chat_happy_3": [
+   "今天心情不错，奖励你多陪我一会儿。",
+   "happy"
+  ],
+  "chat_happy_4": [
+   "真的吗？那我可要记住了哦。",
+   "happy"
+  ],
+  "chat_happy_5": [
+   "嘿嘿，再说一遍嘛。",
+   "happy"
+  ],
+  "chat_nervous_1": [
+   "Bug，绝对是 bug。",
+   "nervous"
+  ],
+  "chat_nervous_2": [
+   "等、等一下，我还没准备好！",
+   "nervous"
+  ],
+  "chat_nervous_3": [
+   "你……你别靠这么近。",
+   "nervous"
+  ],
+  "chat_nervous_4": [
+   "没、没有啦，你听错了！",
+   "nervous"
+  ],
+  "chat_nervous_5": [
+   "这个……我们先聊点别的吧。",
+   "nervous"
+  ],
+  "chat_normal_1": [
+   "嗯？怎么了。",
+   "normal"
+  ],
+  "chat_normal_2": [
+   "我在听呢，说吧。",
+   "normal"
+  ],
+  "chat_normal_3": [
+   "好，知道了。",
+   "normal"
+  ],
+  "chat_normal_4": [
+   "嗯，然后呢？",
+   "normal"
+  ],
+  "chat_normal_5": [
+   "今天也要一起练牌吗？",
+   "normal"
+  ],
+  "chat_proud_1": [
+   "算你有眼光。",
+   "proud"
+  ],
+  "chat_proud_2": [
+   "那当然，我可是天才。",
+   "proud"
+  ],
+  "chat_proud_3": [
+   "那手我算了三回合。",
+   "proud"
+  ],
+  "chat_proud_4": [
+   "这点小事，对我来说轻轻松松。",
+   "proud"
+  ],
+  "chat_proud_5": [
+   "记好了，这一手叫天才的直觉。",
+   "proud"
+  ],
+  "chat_sad_1": [
+   "……嗯。我知道了。",
+   "sad"
+  ],
+  "chat_sad_2": [
+   "今天，有点累了。",
+   "sad"
+  ],
+  "chat_sad_3": [
+   "你会一直陪我打下去吗？",
+   "sad"
+  ],
+  "chat_sad_4": [
+   "……没事，我就是有点不甘心。",
+   "sad"
+  ],
+  "chat_sad_5": [
+   "你别走，再陪我一下下。",
+   "sad"
+  ],
+  "chat_shy_1": [
+   "……干、干嘛突然说这个。",
+   "shy"
+  ],
+  "chat_shy_2": [
+   "别看我。屏幕上有字吗。",
+   "shy"
+  ],
+  "chat_shy_3": [
+   "哼，又不是为了你。",
+   "shy"
+  ],
+  "chat_shy_4": [
+   "……笨蛋，这种话不要随便说啦。",
+   "shy"
+  ],
+  "chat_shy_5": [
+   "我、我才没有在等你消息呢。",
+   "shy"
+  ]
+ },
+ "daily": {
+  "daily_greet_1": [
+   "你来啦。……我才没有一直盯着门口。",
+   "shy"
+  ],
+  "daily_greet_2": [
+   "早呀！今天也要一起变强哦。",
+   "happy"
+  ],
+  "daily_greet_3": [
+   "这么晚还不睡？……那就陪我打一局吧。",
+   "normal"
+  ],
+  "daily_poke_1": [
+   "干嘛戳我？",
+   "angry"
+  ],
+  "daily_poke_2": [
+   "再戳……再戳我就生气了哦。",
+   "shy"
+  ],
+  "daily_poke_3": [
+   "嗯？有话快说。",
+   "normal"
+  ],
+  "prematch_1": [
+   "情报收集好了吗？这局交给我。",
+   "proud"
+  ],
+  "prematch_2": [
+   "有点紧张……你在场边，要一直看着我哦。",
+   "nervous"
+  ],
+  "prematch_3": [
+   "对手很强？那正好，赢起来更开心。",
+   "proud"
+  ]
+ }
+}

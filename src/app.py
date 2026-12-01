@@ -1,4 +1,7 @@
-"""「陪 Kiki 打到告白那天」后端。规则只在 engine 里算；AI 只提议，这里校验并兜底。"""
+"""「陪 Kiki 打到告白那天」后端。规则只在 engine 里算；AI 只提议，这里校验并兜底。
+
+（作品亮点索引见仓库根目录 HIGHLIGHTS.md · AI 提议 → 超时 → 引擎校验 → 规则 AI 兜底的整条链路在 propose()；聊天打分换算/去重/封顶在 apply_grades()。）
+"""
 from __future__ import annotations
 
 import asyncio

@@ -2,6 +2,8 @@
 
 所有数值只在这里计算。AI 只能"提议"出哪些牌，由 validate_play() 校验，
 不合法就由 rule_ai.choose() 兜底。纯 Python，无外部依赖，可序列化为 JSON。
+
+（作品亮点索引见仓库根目录 HIGHLIGHTS.md · 所有数值只在这里计算；python -m sim.selfplay 跑 1 万局自测。）
 """
 from __future__ import annotations
 

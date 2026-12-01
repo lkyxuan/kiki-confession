@@ -7,6 +7,8 @@ app.py 调用 `await chat(save, text, context)`，本模块：
 - 彩蛋：说中她透露过的细节 → "detail:N"；兑现承诺 → "promise_kept"；输球后先安慰 → "detail:22"。命中时把等级抬到 +2；
 - 大模型不可用时走关键词兜底，游戏照样能聊。
 制作者后门「我是 Miracle」由 app.py 判定；后门用过后再说一次，这里给一句吐槽且不加分。
+
+（作品亮点索引见仓库根目录 HIGHLIGHTS.md · AI 只给 -2..+2 的等级，数值由程序换算；细节彩蛋与承诺账本在 settle()。）
 """
 from __future__ import annotations
 
