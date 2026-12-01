@@ -4,22 +4,174 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>陪 Kiki 打到告白那天</title>
+<link rel="preload" href="/web/common/fonts/SmileySans-Oblique.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/kiki/expr_happy.webp" as="image">
 <style>
 /* 外壳页：游戏的各个页面都在里面这个 iframe 里跳转，外层文档从不重新加载。
-   魔搭的页面每次检测到应用 iframe 重新加载都会盖一层十几秒的白色遮罩；有了外壳，只有第一次进入会有。 */
+   魔搭的页面每次检测到应用 iframe 重新加载都会盖一层十几秒的白色遮罩；有了外壳，只有第一次进入会有。
+   开场加载界面也放在这里：先预载主页要用的素材（显示进度），再载入游戏，点一下开始（顺便解锁 BGM）。 */
+@font-face{font-family:"KikiUI";src:url("/web/common/fonts/SmileySans-Oblique.woff2") format("woff2");font-weight:100 900;font-display:swap}
 html,body{margin:0;height:100%;background:#0e1530;overflow:hidden}
 iframe{border:0;width:100%;height:100%;display:block;background:#0e1530}
 noscript a{color:#9fd4ff;font:16px system-ui;display:block;padding:24px}
+
+#ld{--kiki:#ff8a1f;--kiki2:#ffc23d;--ink:#14203c;--cy:#39d5ff;--sa:#ff5fa8;
+  position:fixed;inset:0;z-index:10;overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;
+  font-family:"KikiUI","Smiley Sans","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  background:radial-gradient(ellipse at 50% 38%,#2b3f86 0%,#17224d 45%,#0e1530 100%);transition:opacity .6s ease,visibility .6s}
+#ld.out{opacity:0;visibility:hidden;pointer-events:none}
+#ld .rays{position:absolute;inset:-40%;background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,255,255,.07) 0 6deg,transparent 6deg 15deg);animation:ldspin 90s linear infinite}
+#ld .tone{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(159,212,255,.16) 1.3px,transparent 1.6px);background-size:10px 10px;
+  -webkit-mask:linear-gradient(200deg,#000 0,transparent 35%,transparent 65%,#000 100%);mask:linear-gradient(200deg,#000 0,transparent 35%,transparent 65%,#000 100%)}
+@keyframes ldspin{to{transform:rotate(360deg)}}
+#ld .hearts i{position:absolute;bottom:-30px;color:var(--sa);opacity:.0;font-style:normal;animation:ldfloat 7s linear infinite}
+@keyframes ldfloat{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:.55}100%{transform:translateY(-105vh) scale(1.1);opacity:0}}
+
+#ld .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(10px,2.2vh,22px);padding:24px}
+#ld .kiki{position:relative;height:min(44vh,62vw);aspect-ratio:1}
+#ld .kiki img.k{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;transition:opacity .5s;
+  filter:drop-shadow(0 0 1.5px rgba(255,255,255,.95)) drop-shadow(0 0 22px rgba(160,210,255,.45));animation:ldbreathe 3.6s ease-in-out infinite;transform-origin:50% 100%}
+#ld .kiki img.k.on{opacity:1}
+@keyframes ldbreathe{50%{transform:translateY(-1.2%) scale(1.01,1.02)}}
+#ld .fan{position:absolute;left:50%;bottom:6%;width:0;height:0}
+#ld .fan img{position:absolute;width:min(11vh,16vw);aspect-ratio:5/7;object-fit:cover;border-radius:8px;border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 6px 18px rgba(0,0,0,.45);left:0;bottom:0;transform-origin:50% 120%;opacity:0;transition:opacity .4s,transform .6s cubic-bezier(.3,1.5,.5,1)}
+#ld .fan img.on{opacity:1}
+#ld .fan img:nth-child(1){transform:translateX(-50%) translateX(calc(min(44vh,62vw) * -.42)) rotate(-16deg) scale(.6)}
+#ld .fan img:nth-child(2){transform:translateX(-50%) translateX(calc(min(44vh,62vw) * .42)) rotate(16deg) scale(.6)}
+#ld .fan img:nth-child(1).on{transform:translateX(-50%) translateX(calc(min(44vh,62vw) * -.42)) rotate(-12deg)}
+#ld .fan img:nth-child(2).on{transform:translateX(-50%) translateX(calc(min(44vh,62vw) * .42)) rotate(12deg)}
+
+#ld h1{margin:0;font-weight:400;text-align:center;font-size:clamp(28px,4.6vw,52px);line-height:1.1;letter-spacing:1px;
+  -webkit-text-stroke:8px var(--ink);paint-order:stroke fill;text-shadow:0 6px 22px rgba(0,0,0,.45);transform:rotate(-2deg)}
+#ld h1 em{font-style:normal;color:var(--kiki)}
+#ld .sub{font-size:clamp(13px,1.6vw,16px);letter-spacing:4px;color:#9fd4ff;margin-top:-6px}
+
+#ld .bar{position:relative;width:min(460px,78vw);height:16px;margin-top:6px;
+  clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px);
+  background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+#ld .fill{position:absolute;left:0;top:0;bottom:0;width:0%;background:linear-gradient(90deg,var(--cy),var(--kiki2) 55%,var(--kiki));transition:width .25s ease-out}
+#ld .fill::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.28) 0 8px,transparent 8px 18px);animation:ldstripe .8s linear infinite}
+@keyframes ldstripe{to{background-position:21px 0}}
+#ld .row{display:flex;justify-content:space-between;width:min(460px,78vw);font-size:14px;color:#cfe2ff;letter-spacing:1px;margin-top:-8px}
+#ld .pct{font-variant-numeric:tabular-nums;color:var(--kiki2)}
+#ld .tip{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;font-size:13px;color:rgba(207,226,255,.75);min-height:1.4em;text-align:center;transition:opacity .3s}
+
+#ld .go{display:none;font-family:inherit;font-size:22px;line-height:1;font-weight:400;letter-spacing:2px;color:#fff;cursor:pointer;
+  border:1.5px solid rgba(255,255,255,.9);border-radius:3px 14px 3px 14px;padding:14px 36px;margin-top:4px;
+  background:linear-gradient(180deg,#ffd166 0%,var(--kiki) 55%,#f26a00 100%);text-shadow:0 1px 2px rgba(120,50,0,.65);
+  box-shadow:0 0 0 1px rgba(160,70,0,.55),0 8px 24px rgba(255,138,31,.5),inset 0 1px 0 rgba(255,255,255,.7);animation:ldpulse 1.4s ease-in-out infinite}
+@keyframes ldpulse{50%{transform:scale(1.06);box-shadow:0 0 0 1px rgba(160,70,0,.55),0 10px 34px rgba(255,138,31,.75),inset 0 1px 0 rgba(255,255,255,.7)}}
+#ld.ready .go{display:inline-block}
+#ld.ready .bar,#ld.ready .row{display:none}
+#ld .skip{position:absolute;right:16px;bottom:14px;font:13px system-ui,sans-serif;color:rgba(207,226,255,.6);background:none;border:0;cursor:pointer;display:none;padding:8px}
+#ld .skip.show{display:block}
+#ld.ready .skip{display:none}
+@media (prefers-reduced-motion:reduce){#ld *{animation:none!important}}
 </style>
 </head>
 <body>
 <iframe id="game" title="陪 Kiki 打到告白那天" allow="microphone; autoplay; fullscreen; clipboard-write" allowfullscreen></iframe>
+<div id="ld" role="dialog" aria-label="游戏加载中">
+  <div class="rays"></div><div class="tone"></div><div class="hearts"></div>
+  <div class="stage">
+    <div class="kiki">
+      <img class="k" id="ldk" alt="Kiki" src="/assets/kiki/expr_happy.webp">
+      <div class="fan"><img alt="" data-src="/assets/cards/zhiqiu_1.webp"><img alt="" data-src="/assets/cards/sajiao_1.webp"></div>
+    </div>
+    <h1>陪 <em>Kiki</em> 打到告白那天</h1>
+    <div class="sub">恋爱 × 卡牌竞技</div>
+    <div class="bar"><div class="fill" id="ldfill"></div></div>
+    <div class="row"><span id="ldst">正在载入…</span><span class="pct" id="ldpct">0%</span></div>
+    <button class="go" id="ldgo" type="button">进入游戏</button>
+    <div class="tip" id="ldtip"></div>
+  </div>
+  <button class="skip" id="ldskip" type="button">网络有点慢？直接进入 ›</button>
+</div>
 <noscript><a href="/web/home/index.html">进入游戏</a></noscript>
 <script>
 (function () {
-  var f = document.getElementById("game");
-  f.src = "/web/home/index.html" + location.search + location.hash;
+  var f = document.getElementById("game"), ld = document.getElementById("ld");
+  var $ = function (id) { return document.getElementById(id); };
+  var gameSrc = "/web/home/index.html" + location.search + location.hash;
   f.addEventListener("load", function () { try { document.title = f.contentDocument.title || document.title; f.contentWindow.focus(); } catch (e) {} });
+
+  // Kiki 立绘载好了再淡入
+  var k = $("ldk"); if (k.complete) k.classList.add("on"); else k.onload = function () { k.classList.add("on"); };
+  // 飘心
+  var hz = ld.querySelector(".hearts");
+  for (var h = 0; h < 10; h++) { var i = document.createElement("i"); i.textContent = "♥"; i.style.left = (5 + Math.random() * 90) + "%"; i.style.fontSize = (12 + Math.random() * 20) + "px"; i.style.animationDelay = (Math.random() * 7) + "s"; i.style.animationDuration = (6 + Math.random() * 4) + "s"; hz.appendChild(i); }
+  // 轮播小提示
+  var tips = ["小提示：直球克傲娇，傲娇克撒娇，撒娇克直球", "小提示：比赛间隙多和 Kiki 聊聊天，安慰鼓励能涨心态", "小提示：赛前看看对手录像，摸清对方的出牌习惯", "小提示：段位一路打上去，告白那天就不远了"];
+  var ti = Math.floor(Math.random() * tips.length), tipEl = $("ldtip");
+  function nextTip() { tipEl.style.opacity = 0; setTimeout(function () { tipEl.textContent = tips[ti++ % tips.length]; tipEl.style.opacity = 1; }, 300); }
+  tipEl.textContent = tips[ti++ % tips.length]; var tipTimer = setInterval(nextTip, 3200);
+
+  var webm = !!document.createElement("video").canPlayType('video/webm; codecs="vp9"');
+  var list = ["/web/common/fonts/SmileySans-Oblique.woff2", "/assets/bg/manga_home.webp", "/assets/cards/back.webp"];
+  ["neutral", "happy", "shy", "smug", "angry", "sad", "nervous"].forEach(function (e) { list.push("/assets/kiki/expr_" + e + ".webp"); });
+  ["zhiqiu", "aojiao", "sajiao"].forEach(function (s) { for (var n = 1; n <= 5; n++) list.push("/assets/cards/" + s + "_" + n + ".webp"); });
+  list.push("/assets/audio/bgm/daily.mp3");
+  if (webm) list.push("/assets/video/bg_manga_home.webm", "/assets/video/kiki_idle.webm");
+
+  // 按字节算进度；拿不到大小的文件按 200KB 估
+  var EST = 200 * 1024, got = {}, total = {}, doneN = 0, shown = 0;
+  list.forEach(function (u) { total[u] = EST; got[u] = 0; });
+  function sum(o) { var s = 0; for (var key in o) s += o[key]; return s; }
+  function paint() {
+    var p = Math.min(1, sum(got) / Math.max(1, sum(total)));
+    p = Math.min(p, (doneN + 1) / (list.length + 1) + .05); // 别让估算的总量把进度条撑跑
+    shown = Math.max(shown, Math.round(p * 95));
+    $("ldfill").style.width = shown + "%"; $("ldpct").textContent = shown + "%";
+  }
+  function one(u) {
+    return fetch(u, { credentials: "same-origin" }).then(function (r) {
+      if (!r.ok) return;
+      var len = +r.headers.get("content-length"); if (len) total[u] = len;
+      if (!r.body || !r.body.getReader) return r.blob().then(function (b) { got[u] = b.size; });
+      var rd = r.body.getReader();
+      return (function pump() { return rd.read().then(function (x) { if (x.done) return; got[u] += x.value.length; paint(); return pump(); }); })();
+    }).catch(function () {}).then(function () { got[u] = total[u] = Math.max(got[u], 1); doneN++; paint(); });
+  }
+  function runAll(urls, conc) {
+    var q = urls.slice();
+    function worker() { var u = q.shift(); return u ? one(u).then(worker) : Promise.resolve(); }
+    var ws = []; for (var c = 0; c < conc; c++) ws.push(worker());
+    return Promise.all(ws);
+  }
+
+  var started = Date.now(), finished = false;
+  // 卡牌预载到了就翻出来
+  ld.querySelectorAll(".fan img").forEach(function (im, idx) { setTimeout(function () { im.onload = function () { im.classList.add("on"); }; im.src = im.getAttribute("data-src"); }, 500 + idx * 350); });
+
+  function loadGame() {
+    if (finished) return; finished = true;
+    $("ldst").textContent = "Kiki 正在换衣服…";
+    var done = false;
+    function ready() {
+      if (done) return; done = true;
+      shown = 100; $("ldfill").style.width = "100%"; $("ldpct").textContent = "100%";
+      setTimeout(function () { ld.classList.add("ready"); $("ldgo").focus(); }, Math.max(250, 900 - (Date.now() - started)));
+    }
+    f.addEventListener("load", ready, { once: true });
+    setTimeout(ready, 15000); // 主页实在载不完也让玩家进
+    f.src = gameSrc;
+  }
+  var t = 0, timer = setInterval(function () { t++; paint(); if (t === 6) $("ldskip").classList.add("show"); }, 1000);
+  runAll(list, 4).then(function () { clearInterval(timer); loadGame(); });
+  setTimeout(loadGame, 25000); // 最多等 25 秒
+  $("ldskip").onclick = function () { clearInterval(timer); loadGame(); };
+
+  function enter() {
+    if (ld.classList.contains("out")) return;
+    ld.classList.add("out"); clearInterval(tipTimer);
+    try { f.contentWindow.Kiki && f.contentWindow.Kiki.audio("bgm", "daily"); } catch (e) {}
+    try { f.contentWindow.focus(); } catch (e) {}
+    setTimeout(function () { ld.parentNode && ld.parentNode.removeChild(ld); }, 700);
+  }
+  $("ldgo").onclick = enter;
+  ld.addEventListener("click", function () { if (ld.classList.contains("ready")) enter(); });
+  document.addEventListener("keydown", function (e) { if (ld.classList.contains("ready") && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); enter(); } });
 })();
 </script>
 </body>

@@ -126,7 +126,7 @@
   const tracks = {}; let curBgm = null, pendingBgm;
   function fade(el, to, ms, done) {
     const from = el.volume, t0 = performance.now();
-    (function step(t) { const k = Math.min(1, (t - t0) / ms); el.volume = from + (to - from) * k;
+    (function step(t) { const k = Math.max(0, Math.min(1, (t - t0) / ms)); el.volume = from + (to - from) * k;
       if (k < 1) requestAnimationFrame(step); else if (done) done(); })(t0);
   }
   function bgm(name) {
